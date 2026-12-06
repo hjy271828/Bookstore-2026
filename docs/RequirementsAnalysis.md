@@ -125,5 +125,71 @@
 
 ## 用户交互设计
 
+### 游客指令：
 
+- login [username] [password]
+
+    输出：Welcome, [username]. Role: [role]. 或 Error: Invalid username or password.
+
+- register [username] [password]
+
+    输出：Success: Account created. 或 Error: Username already exists.
+
+### 通用指令（所有已登录角色）：
+
+- logout
+
+    输出：Goodbye, [username].（如果栈中还有账户，则提示：Now operating as [上一个username].）
+
+- search [-i ISBN] [-a Author] [-k Keyword] [-t Title]
+
+    说明：参数可任意组合，如 search -t "C++ Primer" -a "Lippman"
+
+    输出：按表格形式打印匹配的图书信息（ISBN | 书名 | 作者 | 关键字 | 库存 | 单价）。
+
+### 顾客及以上权限指令：
+
+- buy [ISBN] [quantity]
+
+    输出：Success: Bought [quantity] books. Total: [金额]. 或 Error: Book not found / Out of stock.
+
+### 销售及以上权限指令：
+
+- import [ISBN] [quantity] [purchase_price]
+
+    输出：Success: Inventory updated.
+
+- addbook [ISBN] [title] [author] [keyword] [stock] [price]
+
+    输出：Success: Book added. 或 Error: ISBN exists.
+
+- modify [ISBN] [-t title] [-a author] [-k keyword] [-p price]
+
+    输出：Success: Book info updated.
+
+- createuser [username] [password] [role_id]
+
+    输出：Success: User created.（注：仅限创建顾客等低级账号，需通过权限校验）
+
+### 店长指令：
+
+- report_purchase [start_time] [end_time]
+
+    输出：按时间顺序打印采购流水表。
+
+- report_sales [start_time] [end_time]
+
+    输出：按时间顺序打印销售流水表。
+
+- report_profit [start_time] [end_time]
+
+    输出：Income: [收入] | Expense: [支出] | Profit: [利润]
+
+- report_employee [username]
+
+    输出：打印该员工的所有操作日志序列。
+
+- report_log
+
+    输出：打印全系统所有操作日志。
 
