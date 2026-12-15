@@ -1,4 +1,25 @@
 BasedOnStyle: Google
+Language: Cpp
+
+ColumnLimit: 80
 IndentWidth: 4
-AccessModifierOffset: 4
-ColumnLimit: 100
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+MaxEmptyLinesToKeep: 2
+
+# Keep opening braces on the line with the statement, as in the slides.
+BreakBeforeBraces: Attach
+SpaceBeforeParens: ControlStatements
+SpacesInParens: Never
+SpaceBeforeAssignmentOperators: true
+
+# The slides discourage one-line branches and loops.
+AllowShortBlocksOnASingleLine: Never
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# Formatting on save should not silently reorder includes or change control
+# flow by inserting braces. Add braces to branch bodies when writing code.
+SortIncludes: Never
+InsertBraces: false
