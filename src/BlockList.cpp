@@ -70,8 +70,8 @@ bool NodeBody<T_val, T_idx>::deleteData(const Data<T_val, T_idx>& data,
 }
 
 template <typename T_val, typename T_idx>
-bool NodeBody<T_val, T_idx>::findIndex(T_idx index, int body_size) {
-    std::set<int> answer;
+bool NodeBody<T_val, T_idx>::findIndex(T_idx index, int body_size,
+                                       std::vector<T_val>& find_results) {
     int find = -1;
     int l = 0, r = body_size - 1;
     while (l <= r) {
@@ -88,23 +88,20 @@ bool NodeBody<T_val, T_idx>::findIndex(T_idx index, int body_size) {
     if (find == -1) {
         return false;
     }
-    answer.insert(find);
+    find_results.push_back(find);
     for (int i = find - 1; i >= 0; --i) {
         if (arr[i].index == index) {
-            answer.insert(i);
+            find_results.push_back(i);
         } else {
             break;
         }
     }
     for (int i = find + 1; i <= body_size - 1; ++i) {
         if (arr[i].index == index) {
-            answer.insert(i);
+            find_results.push_back(i);
         } else {
             break;
         }
-    }
-    for (auto it = answer.begin(); it != answer.end(); ++it) {
-        // TODO: 输出
     }
     return true;
 }
@@ -324,12 +321,12 @@ void BlockList<T_val, T_idx>::merge(int cur_head_pos) {
 }
 
 template <typename T_val, typename T_idx>
-void BlockList<T_val, T_idx>::findIndex(T_idx index) {
+std::vector<T_val> BlockList<T_val, T_idx>::findIndex(T_idx index) {
+    std::vector<T_val> find_results;
     bool find_it = false;
     head_file.seekg(0, std::fstream::end);
     if (head_file.tellg() == 0) {
-        std::cout << "null\n";
-        return;
+        return find_results;
     }
     int find_head_pos = findIndexHead(index);
     NodeHead<T_val, T_idx> cur_head;
@@ -341,7 +338,9 @@ void BlockList<T_val, T_idx>::findIndex(T_idx index) {
         body_file.seekg(cur_head.block_pos);
         body_file.read(reinterpret_cast<char*>(&cur_body),
                        sizeof(NodeBody<T_val, T_idx>));
-        find_it = (cur_body.findIndex(index, cur_head.elem_cnt)) || find_it;
+        find_it =
+            (cur_body.findIndex(index, cur_head.elem_cnt, find_results)) ||
+            find_it;
         if (cur_head.next_head_pos == -1) {
             break;
         }
@@ -353,11 +352,7 @@ void BlockList<T_val, T_idx>::findIndex(T_idx index) {
         head_file.read(reinterpret_cast<char*>(&cur_head),
                        sizeof(NodeHead<T_val, T_idx>));
     }
-    if (find_it) {
-        std::cout << "\n";
-    } else {
-        std::cout << "null\n";
-    }
+    return find_results;
 }
 
 template <typename T_val, typename T_idx>

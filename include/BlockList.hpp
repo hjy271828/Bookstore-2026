@@ -1,7 +1,7 @@
 #pragma once
 #include <fstream>
 #include <iostream>
-#include <set>
+#include <vector>
 #define MAX_SIZE 128
 
 template <typename T_val, typename T_idx>
@@ -43,7 +43,8 @@ class NodeBody {
     bool deleteData(const Data<T_val, T_idx>& data, int body_size,
                     Data<T_val, T_idx>& new_max_elem);
 
-    bool findIndex(T_idx index, int body_size);
+    bool findIndex(T_idx index, int body_size,
+                   std::vector<T_val>& find_results);
 };
 
 template <typename T_val, typename T_idx>
@@ -94,7 +95,7 @@ class BlockList {
 
     void merge(int cur_head_pos);
 
-    void findIndex(T_idx index);
+    std::vector<T_val> findIndex(T_idx index);
 
     int findIndexHead(T_idx index);
 
