@@ -2,7 +2,7 @@
 
 template <typename T_val, typename T_idx>
 void NodeHead<T_val, T_idx>::insertData(const Data<T_val, T_idx>& insert_data) {
-    if (insert_data > max_elem) {
+    if (insert_data > max_elem || elem_cnt == 0) {
         max_elem = insert_data;
     }
     elem_cnt++;
@@ -10,7 +10,6 @@ void NodeHead<T_val, T_idx>::insertData(const Data<T_val, T_idx>& insert_data) {
 
 template <typename T_val, typename T_idx>
 void NodeHead<T_val, T_idx>::deleteData(
-    const Data<T_val, T_idx>& delete_data,
     const Data<T_val, T_idx>& new_max_elem) {
     max_elem = new_max_elem;
     elem_cnt--;
@@ -63,13 +62,9 @@ bool NodeBody<T_val, T_idx>::deleteData(const Data<T_val, T_idx>& data,
     }
 
     if (!(data != new_max_elem)) {
-        Data<T_val, T_idx> new_max(-2, "");  // TODO
-        for (int i = 0; i < body_size - 1; ++i) {
-            if (arr[i] > new_max) {
-                new_max = arr[i];
-            }
+        if (body_size - 2 >= 0) {
+            new_max_elem = arr[body_size - 2];
         }
-        new_max_elem = new_max;
     }
     return true;
 }
@@ -122,7 +117,7 @@ int BlockList<T_val, T_idx>::findDataInsertHeadPos(
     head_file.read(reinterpret_cast<char*>(&cur_node_head),
                    sizeof(NodeHead<T_val, T_idx>));
     int cur_head_g_pos = 0;
-    while (cur_node_head.next_head_pos != -1 &&
+    while (cur_node_head.next_head_pos != -1 && cur_node_head.elem_cnt > 0 &&
            insert_data > cur_node_head.max_elem) {
         head_file.seekg(cur_node_head.next_head_pos, std::fstream::beg);
         cur_head_g_pos = head_file.tellg();
@@ -131,13 +126,29 @@ int BlockList<T_val, T_idx>::findDataInsertHeadPos(
     }
     if (cur_node_head.elem_cnt >= MAX_SIZE) {
         divide(cur_head_g_pos);
+        head_file.seekg(cur_head_g_pos, std::fstream::beg);
+        head_file.read(reinterpret_cast<char*>(&cur_node_head),
+                       sizeof(NodeHead<T_val, T_idx>));
+        if (insert_data > cur_node_head.max_elem) {
+            return cur_node_head.next_head_pos;
+        }
     }
+    return cur_head_g_pos;
+}
 
-    head_file.seekg(cur_head_g_pos, std::fstream::beg);
+template <typename T_val, typename T_idx>
+int BlockList<T_val, T_idx>::findIndexHead(T_idx index) {
+    head_file.seekg(0, std::fstream::beg);
+    NodeHead<T_val, T_idx> cur_node_head;
     head_file.read(reinterpret_cast<char*>(&cur_node_head),
                    sizeof(NodeHead<T_val, T_idx>));
-    if (insert_data > cur_node_head.max_elem) {
-        return cur_node_head.next_head_pos;
+    int cur_head_g_pos = 0;
+    while (cur_node_head.next_head_pos != -1 && cur_node_head.elem_cnt > 0 &&
+           index > cur_node_head.max_elem.index) {
+        head_file.seekg(cur_node_head.next_head_pos, std::fstream::beg);
+        cur_head_g_pos = head_file.tellg();
+        head_file.read(reinterpret_cast<char*>(&cur_node_head),
+                       sizeof(NodeHead<T_val, T_idx>));
     }
     return cur_head_g_pos;
 }
@@ -150,7 +161,8 @@ int BlockList<T_val, T_idx>::findDataDeleteHeadPos(
     head_file.read(reinterpret_cast<char*>(&cur_node_head),
                    sizeof(NodeHead<T_val, T_idx>));
     int cur_head_g_pos = 0;
-    while (delete_data > cur_node_head.max_elem) {
+    while (delete_data > cur_node_head.max_elem && cur_node_head.elem_cnt > 0 &&
+           cur_node_head.next_head_pos != -1) {
         head_file.seekg(cur_node_head.next_head_pos, std::fstream::beg);
         cur_head_g_pos = head_file.tellg();
         head_file.read(reinterpret_cast<char*>(&cur_node_head),
@@ -184,7 +196,7 @@ void BlockList<T_val, T_idx>::insertData(
         new_body.arr[0] = insert_data;
         insertBody(new_body);
         NodeHead<T_val, T_idx> new_head;
-        // new_head.max_elem = Data<T_val, T_idx>(-1, "");  // TODO
+        new_head.max_elem = insert_data;
         new_head.elem_cnt = 1;
         new_head.next_head_pos = -1;  // for the last head
         new_head.block_pos = 0;
@@ -229,18 +241,12 @@ void BlockList<T_val, T_idx>::divide(int cur_head_g_pos) {
     int first_size = cur_head.elem_cnt / 2;
     int second_size = cur_head.elem_cnt - first_size;
     NodeBody<T_val, T_idx> first_body, second_body;
-    Data first_body_max_elem = cur_body.arr[0];
-    Data second_body_max_elem = cur_body.arr[first_size];
+    Data first_body_max_elem = cur_body.arr[first_size - 1];
+    Data second_body_max_elem = cur_body.arr[second_size - 1];
     for (int i = 0; i < first_size; ++i) {
-        if (cur_body.arr[i] > first_body_max_elem) {
-            first_body_max_elem = cur_body.arr[i];
-        }
         first_body.arr[i] = cur_body.arr[i];
     }
     for (int i = first_size; i < cur_head.elem_cnt; ++i) {
-        if (cur_body.arr[i] > second_body_max_elem) {
-            second_body_max_elem = cur_body.arr[i];
-        }
         second_body.arr[i - first_size] = cur_body.arr[i];
     }
     insertBody(second_body);
@@ -257,9 +263,6 @@ void BlockList<T_val, T_idx>::divide(int cur_head_g_pos) {
     second_head.max_elem = second_body_max_elem;
     second_head.elem_cnt = second_size;
     second_head.next_head_pos = cur_head.next_head_pos;
-    if (second_head.next_head_pos == -1) {
-        second_head.max_elem = Data<T_val, T_idx>(-1, "");  // TODO
-    }
     body_file.seekg(0, std::fstream::end);
     second_head.block_pos =
         int(body_file.tellg()) - sizeof(NodeBody<T_val, T_idx>);
@@ -296,9 +299,11 @@ void BlockList<T_val, T_idx>::merge(int cur_head_pos) {
     NodeBody<T_val, T_idx> new_body;
 
     new_head.elem_cnt = cur_head.elem_cnt + next_head.elem_cnt;
-    new_head.max_elem = (cur_head.max_elem > next_head.max_elem)
-                            ? cur_head.max_elem
-                            : next_head.max_elem;
+    new_head.max_elem =
+        ((cur_head.elem_cnt > 0 && cur_head.max_elem > next_head.max_elem) ||
+         next_head.elem_cnt == 0)
+            ? cur_head.max_elem
+            : next_head.max_elem;
     new_head.next_head_pos = next_head.next_head_pos;
     new_head.block_pos = cur_head.block_pos;
 
@@ -319,15 +324,14 @@ void BlockList<T_val, T_idx>::merge(int cur_head_pos) {
 }
 
 template <typename T_val, typename T_idx>
-void BlockList<T_val, T_idx>::findIndex(std::string index) {
+void BlockList<T_val, T_idx>::findIndex(T_idx index) {
     bool find_it = false;
     head_file.seekg(0, std::fstream::end);
     if (head_file.tellg() == 0) {
         std::cout << "null\n";
         return;
     }
-    int find_head_pos =
-        findDataInsertHeadPos(Data<T_val, T_idx>(0, index));  // TODO
+    int find_head_pos = findIndexHead(index);
     NodeHead<T_val, T_idx> cur_head;
     head_file.seekg(find_head_pos);
     head_file.read(reinterpret_cast<char*>(&cur_head),
@@ -338,8 +342,7 @@ void BlockList<T_val, T_idx>::findIndex(std::string index) {
         body_file.read(reinterpret_cast<char*>(&cur_body),
                        sizeof(NodeBody<T_val, T_idx>));
         find_it = (cur_body.findIndex(index, cur_head.elem_cnt)) || find_it;
-        if (cur_head.max_elem.value == -1 ||
-            cur_head.next_head_pos == -1) {  // TODO
+        if (cur_head.next_head_pos == -1) {
             break;
         }
         if (cur_head.max_elem.index > index) {
@@ -360,11 +363,20 @@ void BlockList<T_val, T_idx>::findIndex(std::string index) {
 template <typename T_val, typename T_idx>
 void BlockList<T_val, T_idx>::deleteData(
     const Data<T_val, T_idx>& delete_data) {
+    head_file.seekg(0, std::fstream::end);
+    if (head_file.tellg() == 0) {
+        return;
+    }
+
     int delete_head_pos = findDataDeleteHeadPos(delete_data);
     NodeHead<T_val, T_idx> cur_head;
     head_file.seekg(delete_head_pos);
     head_file.read(reinterpret_cast<char*>(&cur_head),
                    sizeof(NodeHead<T_val, T_idx>));
+    if (cur_head.elem_cnt == 0) {
+        return;
+    }
+
     int delete_body_pos = cur_head.block_pos;
     NodeBody<T_val, T_idx> cur_body;
     body_file.seekg(delete_body_pos);

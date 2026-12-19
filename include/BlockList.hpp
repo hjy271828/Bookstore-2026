@@ -25,8 +25,7 @@ class NodeHead {
 
    public:
     void insertData(const Data<T_val, T_idx>& insert_data);
-    void deleteData(const Data<T_val, T_idx>& delete_data,
-                    const Data<T_val, T_idx>& new_max_elem);
+    void deleteData(const Data<T_val, T_idx>& new_max_elem);
 };
 
 template <typename T_val, typename T_idx>
@@ -95,7 +94,9 @@ class BlockList {
 
     void merge(int cur_head_pos);
 
-    void findIndex(std::string index);
+    void findIndex(T_idx index);
+
+    int findIndexHead(T_idx index);
 
     void deleteData(const Data<T_val, T_idx>& delete_data);
 
