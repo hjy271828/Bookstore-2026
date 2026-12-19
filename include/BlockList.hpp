@@ -59,6 +59,16 @@ class BlockList {
 
     int findDataDeleteHeadPos(const Data<T_val, T_idx>& delete_data);
 
+    int findIndexHead(T_idx index);
+
+    void insertHead(const NodeHead<T_val, T_idx>& new_head);
+
+    void insertBody(const NodeBody<T_val, T_idx>& new_body);
+
+    void divide(int cur_head_g_pos);
+
+    void merge(int cur_head_pos);
+
    public:
     BlockList() {}
     BlockList(const std::string& head_file_name,
@@ -85,19 +95,9 @@ class BlockList {
         }
     }
 
-    void insertHead(const NodeHead<T_val, T_idx>& new_head);
-
-    void insertBody(const NodeBody<T_val, T_idx>& new_body);
-
     void insertData(const Data<T_val, T_idx>& insert_data);
 
-    void divide(int cur_head_g_pos);
-
-    void merge(int cur_head_pos);
-
     std::vector<T_val> findIndex(T_idx index);
-
-    int findIndexHead(T_idx index);
 
     void deleteData(const Data<T_val, T_idx>& delete_data);
 
