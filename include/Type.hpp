@@ -1,17 +1,38 @@
 #pragma once
+#include <string>
 #include <cstddef>
 
+template <int capacity>
+class FixedString {
+   private:
+    char str[capacity + 1];
+
+   public:
+    FixedString();
+    FixedString(std::string input_str);
+    void operator=(std::string input_str) const;
+    bool operator==(std::string another) const;
+    bool operator==(const FixedString& another) const;
+    bool operator!=(const FixedString& another) const;
+    bool operator<(const FixedString& another) const;
+    bool operator>(const FixedString& another) const;
+    bool operator>=(const FixedString& another) const;
+    bool operator<=(const FixedString& another) const;
+    int size();
+};
+
 struct User {
-    char userID[32];
-    char password[32];
-    char username[32];
+    FixedString<32> userID;
+    FixedString<32> password;
+    FixedString<32> username;
+    int privilege;
 };
 
 struct book {
-    char isbn[24];
-    char bookName[64];
-    char author[64];
-    char keyword[64];
+    FixedString<24> isbn;
+    FixedString<64> bookName;
+    FixedString<64> author;
+    FixedString<64> keyword;
     size_t price;  // 原始价格乘100
     int inventory;
 };
@@ -42,8 +63,8 @@ enum CommandType {
 struct Transaction {
     size_t opNo;
     size_t userNo;
-    char userID[32];
-    char isbn[24];
+    FixedString<32> userID;
+    FixedString<24> isbn;
     CommandType type;
     size_t quantity;
     size_t totalCost;  // 这里是原始金额乘上100
@@ -54,11 +75,18 @@ struct Transaction {
 
 struct Operation {
     size_t opNo;
-    char userID[32];
-    char isbn[24];
+    FixedString<32> userID;
+    FixedString<24> isbn;
     int privilege;
     CommandType command_type;
-    char target[64];
-    char args[256];
+    FixedString<64> target;
+    FixedString<256> args;
     bool success;
+};
+
+struct Session {
+    int userNo;
+    FixedString<32> userID;
+    int privilege;
+    int bookNo;
 };
