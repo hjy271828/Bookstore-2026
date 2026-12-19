@@ -3,6 +3,7 @@
 #include "Type.hpp"
 #include "FileManager.hpp"
 #include "BlockList.hpp"
+#include <optional>
 
 class UsersManager {
    private:
@@ -11,6 +12,7 @@ class UsersManager {
     std::vector<Session> session_stack_;  // not using std::stack, because we
                                           // need check account while deleting
     void add(User user);
+    int cur_privilege();
 
    public:
     UsersManager()
@@ -26,10 +28,12 @@ class UsersManager {
         }
     }
 
-    void login(std::string userID, std::string password);
+    void login(FixedString<32> userID, std::optional<FixedString<32>> password);
     void logout();
-    void useradd(User user);
-    void changePassword(std::string userID, std::string CurrentPassword,
-                        std::string NewPassword);
-    void remove(std::string userID);
+    void useradd(FixedString<32> userID, FixedString<32> password,
+                 FixedString<32> username, int privilege);
+    void changePassword(FixedString<32> userID,
+                        std::optional<FixedString<32>> CurrentPassword,
+                        FixedString<32> NewPassword);
+    void remove(FixedString<32> userID);
 };
