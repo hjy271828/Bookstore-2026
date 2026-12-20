@@ -12,5 +12,5 @@ class UserParser {
     std::unique_ptr<Command> parseDelete(TokenStream& tokens);
 
    public:
-    std::unique_ptr<Command> parse(TokenStream& tokens);
+    static std::unique_ptr<Command> parse(TokenStream& tokens);
 };
