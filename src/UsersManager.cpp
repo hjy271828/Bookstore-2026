@@ -16,8 +16,8 @@ int UsersManager::cur_privilege() {
     return session_stack_[session_stack_.size() - 1].privilege;
 }
 
-void UsersManager::login(FixedString<32> userID,
-                         std::optional<FixedString<32>> password) {
+void UsersManager::login(FixedString<30> userID,
+                         std::optional<FixedString<30>> password) {
     std::vector<int> find_in_existing = block_list_.findIndex(userID);
     if (find_in_existing.empty()) {
         return;
@@ -48,8 +48,8 @@ void UsersManager::login(FixedString<32> userID,
 void UsersManager::logout() { session_stack_.pop_back(); }
 
 void UsersManager::changePassword(
-    FixedString<32> userID, std::optional<FixedString<32>> CurrentPassword,
-    FixedString<32> NewPassword) {
+    FixedString<30> userID, std::optional<FixedString<30>> CurrentPassword,
+    FixedString<30> NewPassword) {
     std::vector<int> find_in_existing = block_list_.findIndex(userID);
     if (find_in_existing.empty()) {
         return;
@@ -71,7 +71,7 @@ void UsersManager::changePassword(
     }
 }
 
-void UsersManager::remove(FixedString<32> userID) {
+void UsersManager::remove(FixedString<30> userID) {
     std::vector<int> find_in_existing = block_list_.findIndex(userID);
     if (find_in_existing.empty()) {
         return;
@@ -90,8 +90,8 @@ void UsersManager::remove(FixedString<32> userID) {
     block_list_.deleteData({find_in_existing[0], userID});
 }
 
-void UsersManager::useradd(FixedString<32> userID, FixedString<32> password,
-                           FixedString<32> username, int privilege) {
+void UsersManager::useradd(FixedString<30> userID, FixedString<30> password,
+                           FixedString<30> username, int privilege) {
     if (cur_privilege() <= privilege) {
         return;
     }
