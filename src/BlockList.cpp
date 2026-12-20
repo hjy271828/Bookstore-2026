@@ -89,17 +89,17 @@ bool NodeBody<T_val, T_idx>::findIndex(T_idx index, int body_size,
     if (find == -1) {
         return false;
     }
-    find_results.push_back(find);
+    find_results.push_back(arr[find].value);
     for (int i = find - 1; i >= 0; --i) {
         if (arr[i].index == index) {
-            find_results.push_back(i);
+            find_results.push_back(arr[i].value);
         } else {
             break;
         }
     }
     for (int i = find + 1; i <= body_size - 1; ++i) {
         if (arr[i].index == index) {
-            find_results.push_back(i);
+            find_results.push_back(arr[i].value);
         } else {
             break;
         }
