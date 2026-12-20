@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include <vector>
+#include <filesystem>
 #define MAX_SIZE 128
 
 template <typename T_val, typename T_idx>
@@ -86,6 +87,14 @@ class BlockList {
     BlockList() {}
     BlockList(const std::string& head_file_name,
               const std::string& body_file_name) {
+        std::filesystem::path p_head(head_file_name);
+        if (p_head.has_parent_path()) {
+            std::filesystem::create_directories(p_head.parent_path());
+        }
+        std::filesystem::path p_body(head_file_name);
+        if (p_body.has_parent_path()) {
+            std::filesystem::create_directories(p_body.parent_path());
+        }
         head_file.open(head_file_name, std::fstream::binary | std::fstream::in |
                                            std::fstream::out);
         if (!head_file.is_open()) {

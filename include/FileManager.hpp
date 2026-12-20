@@ -1,6 +1,7 @@
 #pragma once
 #include <fstream>
 #include <string>
+#include <filesystem>
 
 template <typename T>
 class FileManager {
@@ -9,6 +10,10 @@ class FileManager {
 
    public:
     FileManager(std::string file_name) {
+        std::filesystem::path p(file_name);
+        if (p.has_parent_path()) {
+            std::filesystem::create_directories(p.parent_path());
+        }
         file.open(file_name,
                   std::fstream::binary | std::fstream::in | std::fstream::out);
         if (!file.is_open()) {

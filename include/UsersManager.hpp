@@ -16,8 +16,8 @@ class UsersManager {
    public:
     int cur_privilege();
     UsersManager()
-        : file_manager_("users.dat"),
-          block_list_("user_head.dat", "user_body.dat") {
+        : file_manager_("data/users.dat"),
+          block_list_("data/user_head.dat", "data/user_body.dat") {
         if (file_manager_.empty()) {
             User root;
             root.userID = "root";
