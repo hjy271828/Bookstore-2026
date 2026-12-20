@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <cstddef>
+#include "../include/Token.hpp"
 
 template <int capacity>
 class FixedString {
@@ -9,9 +10,10 @@ class FixedString {
 
    public:
     FixedString();
-    FixedString(std::string input_str);
-    void operator=(std::string input_str) const;
-    bool operator==(std::string another) const;
+    FixedString(const std::string& input_str);
+    FixedString(const Token& token);
+    void operator=(const std::string& input_str) const;
+    bool operator==(const std::string& another) const;
     bool operator==(const FixedString& another) const;
     bool operator!=(const FixedString& another) const;
     bool operator<(const FixedString& another) const;
@@ -22,9 +24,9 @@ class FixedString {
 };
 
 struct User {
-    FixedString<32> userID;
-    FixedString<32> password;
-    FixedString<32> username;
+    FixedString<30> userID;
+    FixedString<30> password;
+    FixedString<30> username;
     int privilege;
 };
 
@@ -63,7 +65,7 @@ enum CommandType {
 struct Transaction {
     size_t opNo;
     size_t userNo;
-    FixedString<32> userID;
+    FixedString<30> userID;
     FixedString<24> isbn;
     CommandType type;
     size_t quantity;
@@ -75,7 +77,7 @@ struct Transaction {
 
 struct Operation {
     size_t opNo;
-    FixedString<32> userID;
+    FixedString<30> userID;
     FixedString<24> isbn;
     int privilege;
     CommandType command_type;
@@ -86,7 +88,7 @@ struct Operation {
 
 struct Session {
     int userNo;
-    FixedString<32> userID;
+    FixedString<30> userID;
     int privilege;
     int bookNo = -1;
 };

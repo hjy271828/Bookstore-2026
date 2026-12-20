@@ -8,7 +8,7 @@
 class UsersManager {
    private:
     FileManager<User> file_manager_;
-    BlockList<int, FixedString<32>> block_list_;
+    BlockList<int, FixedString<30>> block_list_;
     std::vector<Session> session_stack_;  // not using std::stack, because we
                                           // need check account while deleting
     void add(User user);
@@ -28,12 +28,12 @@ class UsersManager {
         }
     }
 
-    void login(FixedString<32> userID, std::optional<FixedString<32>> password);
+    void login(FixedString<30> userID, std::optional<FixedString<30>> password);
     void logout();
-    void useradd(FixedString<32> userID, FixedString<32> password,
-                 FixedString<32> username, int privilege);
-    void changePassword(FixedString<32> userID,
-                        std::optional<FixedString<32>> CurrentPassword,
-                        FixedString<32> NewPassword);
-    void remove(FixedString<32> userID);
+    void useradd(FixedString<30> userID, FixedString<30> password,
+                 FixedString<30> username, int privilege);
+    void changePassword(FixedString<30> userID,
+                        std::optional<FixedString<30>> CurrentPassword,
+                        FixedString<30> NewPassword);
+    void remove(FixedString<30> userID);
 };

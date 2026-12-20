@@ -26,3 +26,10 @@ UserAddCommand::~UserAddCommand() {}
 int DeleteCommand::requiredPrivilege() const { return 7; }
 void DeleteCommand::execute(Server& server) { server.user().remove(userID); }
 DeleteCommand::~DeleteCommand() {}
+
+
+int PasswdCommand::requiredPrivilege() const { return 1; }
+void PasswdCommand::execute(Server& server) {
+    server.user().changePassword(userID, CurrentPassword, NewPassword);
+}
+PasswdCommand::~PasswdCommand() {}

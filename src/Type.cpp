@@ -4,7 +4,7 @@ template <int capacity>
 FixedString<capacity>::FixedString() {}
 
 template <int capacity>
-FixedString<capacity>::FixedString(std::string input_str) {
+FixedString<capacity>::FixedString(const std::string& input_str) {
     int length = input_str.length();
     if (length + 1 > capacity) {
         return;
@@ -16,7 +16,12 @@ FixedString<capacity>::FixedString(std::string input_str) {
 };
 
 template <int capacity>
-void FixedString<capacity>::operator=(std::string input_str) const {
+FixedString<capacity>::FixedString(const Token& input_str) {
+    FixedString(input_str.text);
+};
+
+template <int capacity>
+void FixedString<capacity>::operator=(const std::string& input_str) const {
     int length = input_str.length();
     if (length + 1 > capacity) {
         return;
@@ -28,7 +33,7 @@ void FixedString<capacity>::operator=(std::string input_str) const {
 };
 
 template <int capacity>
-bool FixedString<capacity>::operator==(std::string another) const {
+bool FixedString<capacity>::operator==(const std::string& another) const {
     int length = another.length();
     if (length != size()) {
         return false;
