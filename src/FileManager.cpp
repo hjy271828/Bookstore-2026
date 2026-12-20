@@ -1,4 +1,4 @@
-#include "../include/FileManager.hpp"
+#include "FileManager.hpp"
 
 template <typename T>
 T FileManager<T>::read(int number) {

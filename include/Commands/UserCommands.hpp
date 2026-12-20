@@ -1,6 +1,6 @@
 #pragma once
 #include "Command.hpp"
-#include "../Type.hpp"
+#include "Type.hpp"
 #include <optional>
 
 class LoginCommand : public Command {

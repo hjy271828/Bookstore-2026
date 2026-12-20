@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <cstddef>
-#include "../include/Token.hpp"
+#include "Token.hpp"
 
 template <int capacity>
 class FixedString {

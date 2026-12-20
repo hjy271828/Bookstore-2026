@@ -1,5 +1,5 @@
-#include "../../include/Commands/UserCommands.hpp"
-#include "../../include/UsersManager.hpp"
+#include "Commands/UserCommands.hpp"
+#include "UsersManager.hpp"
 
 int LoginCommand::requiredPrivilege() const { return 0; }
 void LoginCommand::execute(Server& server) {

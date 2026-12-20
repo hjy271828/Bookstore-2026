@@ -1,4 +1,4 @@
-#include "../include/BlockList.hpp"
+#include "BlockList.hpp"
 
 template <typename T_val, typename T_idx>
 void NodeHead<T_val, T_idx>::insertData(const Data<T_val, T_idx>& insert_data) {

@@ -1,6 +1,6 @@
-#include "../include/Server.hpp"
-#include "../include/Exception.hpp"
-#include "../include/Parser/UserParser.hpp"
+#include "Server.hpp"
+#include "Exception.hpp"
+#include "Parser/UserParser.hpp"
 
 UsersManager& Server::user() { return users_manager_; }
 

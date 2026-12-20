@@ -1,4 +1,4 @@
-#include "../include/Type.hpp"
+#include "Type.hpp"
 
 template <int capacity>
 FixedString<capacity>::FixedString() {}

@@ -1,5 +1,5 @@
-#include "../include/Utils.hpp"
-#include "../include/Exception.hpp"
+#include "Utils.hpp"
+#include "Exception.hpp"
 
 bool isDigit(char c) { return (c >= '0' && c <= '9'); }
 bool isLetter(char c) {

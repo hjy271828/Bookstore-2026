@@ -1,4 +1,4 @@
-#include "../include/Lexer.hpp"
+#include "Lexer.hpp"
 
 #include <string>
 #include <unordered_map>

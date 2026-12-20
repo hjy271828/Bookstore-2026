@@ -1,6 +1,6 @@
-#include "../../include/Parser/UserParser.hpp"
-#include "../../include/Utils.hpp"
-#include "../../include/Exception.hpp"
+#include "Parser/UserParser.hpp"
+#include "Utils.hpp"
+#include "Exception.hpp"
 
 std::unique_ptr<Command> UserParser::parseLogin(TokenStream& tokens) {
     int token_size = tokens.size();
