@@ -88,5 +88,5 @@ struct Session {
     int userNo;
     FixedString<32> userID;
     int privilege;
-    int bookNo;
+    int bookNo = -1;
 };

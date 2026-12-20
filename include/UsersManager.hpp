@@ -12,9 +12,9 @@ class UsersManager {
     std::vector<Session> session_stack_;  // not using std::stack, because we
                                           // need check account while deleting
     void add(User user);
-    int cur_privilege();
 
    public:
+    int cur_privilege();
     UsersManager()
         : file_manager_("users.dat"),
           block_list_("user_head.dat", "user_body.dat") {
