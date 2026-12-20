@@ -2,7 +2,7 @@
 #include "Server.hpp"
 class Command {
    public:
-    virtual int requiredPrivilege() const;
-    virtual void execute(Server& server);
-    virtual ~Command();
+    virtual int requiredPrivilege() const = 0;
+    virtual void execute(Server& server) = 0;
+    virtual ~Command() = default;
 };
