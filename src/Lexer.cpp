@@ -35,7 +35,7 @@ TokenStream Lexer::tokenize(const std::string& line) const {
         int start = column;
         ++column;
         while (column < line.size() &&
-               !std::isspace(static_cast<int>(column))) {
+               !std::isspace(static_cast<int>(line[column]))) {
             ++column;
         }
         std::string text = line.substr(start, column - start);
