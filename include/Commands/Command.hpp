@@ -1,5 +1,5 @@
 #pragma once
-#include "Server.hpp"
+#include "../Server.hpp"
 class Command {
    public:
     virtual int requiredPrivilege() const;

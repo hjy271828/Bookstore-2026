@@ -1,5 +1,5 @@
 #pragma once
-#include "../Command.hpp"
+#include "Command.hpp"
 #include "../Type.hpp"
 #include <optional>
 
