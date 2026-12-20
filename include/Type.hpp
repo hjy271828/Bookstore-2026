@@ -1,4 +1,5 @@
 #pragma once
+#include <optional>
 #include <string>
 #include <cstddef>
 #include "Token.hpp"
@@ -34,12 +35,26 @@ struct User {
 };
 
 struct book {
-    FixedString<24> isbn;
-    FixedString<64> bookName;
-    FixedString<64> author;
-    FixedString<64> keyword;
-    size_t price;  // 原始价格乘100
-    int inventory;
+    FixedString<20> isbn;
+    FixedString<60> bookName;
+    FixedString<60> author;
+    FixedString<60> keyword;
+    long long price;  // 原始价格乘100
+    long long inventory;
+};
+
+struct BookChanges {
+    std::optional<FixedString<20>> isbn;
+    std::optional<FixedString<60>> bookName;
+    std::optional<FixedString<60>> author;
+    std::optional<FixedString<60>> keyword;
+    std::optional<long long> price;
+};
+
+enum BookFilterType { ALL, ISBN, BOOKNAME, AUTHOR, KEYWORD };
+struct BookFilter {
+    BookFilterType filterType;
+    FixedString<60> value;
 };
 
 enum CommandType {
@@ -67,9 +82,8 @@ enum CommandType {
 
 struct Transaction {
     size_t opNo;
-    size_t userNo;
     FixedString<30> userID;
-    FixedString<24> isbn;
+    FixedString<20> isbn;
     CommandType type;
     size_t quantity;
     size_t totalCost;  // 这里是原始金额乘上100
@@ -81,7 +95,7 @@ struct Transaction {
 struct Operation {
     size_t opNo;
     FixedString<30> userID;
-    FixedString<24> isbn;
+    FixedString<20> isbn;
     int privilege;
     CommandType command_type;
     FixedString<64> target;
