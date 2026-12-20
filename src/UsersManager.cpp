@@ -1,9 +1,10 @@
 #include "UsersManager.hpp"
+#include "Exception.hpp"
 
 void UsersManager::add(User user) {
     std::vector<int> find_in_existing = block_list_.findIndex(user.userID);
     if (!find_in_existing.empty()) {
-        return;
+        throw Error("Invalid");
     }
     int userNo = file_manager_.append(user);
     block_list_.insertData({userNo, user.userID});
@@ -20,10 +21,10 @@ void UsersManager::login(FixedString<30> userID,
                          std::optional<FixedString<30>> password) {
     std::vector<int> find_in_existing = block_list_.findIndex(userID);
     if (find_in_existing.empty()) {
-        return;
+        throw Error("Invalid");
     }
     if (find_in_existing.size() > 1) {
-        return;
+        throw Error("Invalid");
     }
     User cur_user = file_manager_.read(find_in_existing[0]);
     if (password.has_value()) {
@@ -33,6 +34,8 @@ void UsersManager::login(FixedString<30> userID,
             new_session.userNo = find_in_existing[0];
             new_session.privilege = cur_user.privilege;
             session_stack_.push_back(new_session);
+        } else {
+            throw Error("Invalid");
         }
     } else {
         if (cur_privilege() > cur_user.privilege) {
@@ -41,6 +44,8 @@ void UsersManager::login(FixedString<30> userID,
             new_session.userNo = find_in_existing[0];
             new_session.privilege = cur_user.privilege;
             session_stack_.push_back(new_session);
+        } else {
+            throw Error("Invalid");
         }
     }
 }
@@ -52,21 +57,25 @@ void UsersManager::changePassword(
     FixedString<30> NewPassword) {
     std::vector<int> find_in_existing = block_list_.findIndex(userID);
     if (find_in_existing.empty()) {
-        return;
+        throw Error("Invalid");
     }
     if (find_in_existing.size() > 1) {
-        return;
+        throw Error("Invalid");
     }
     User cur_user = file_manager_.read(find_in_existing[0]);
     if (CurrentPassword.has_value()) {
         if (CurrentPassword == cur_user.password) {
             cur_user.password = NewPassword;
             file_manager_.write(find_in_existing[0], cur_user);
+        } else {
+            throw Error("Invalid");
         }
     } else {
         if (cur_privilege() == 7) {
             cur_user.password = NewPassword;
             file_manager_.write(find_in_existing[0], cur_user);
+        } else {
+            throw Error("Invalid");
         }
     }
 }
@@ -74,16 +83,16 @@ void UsersManager::changePassword(
 void UsersManager::remove(FixedString<30> userID) {
     std::vector<int> find_in_existing = block_list_.findIndex(userID);
     if (find_in_existing.empty()) {
-        return;
+        throw Error("Invalid");
     }
     if (find_in_existing.size() > 1) {
-        return;
+        throw Error("Invalid");
     }
     if (!session_stack_.empty()) {
         int session_cnt = session_stack_.size();
         for (int i = 0; i < session_cnt; ++i) {
             if (session_stack_[i].userID == userID) {
-                return;
+                throw Error("Invalid");
             }
         }
     }
@@ -93,7 +102,7 @@ void UsersManager::remove(FixedString<30> userID) {
 void UsersManager::useradd(FixedString<30> userID, FixedString<30> password,
                            FixedString<30> username, int privilege) {
     if (cur_privilege() <= privilege) {
-        return;
+        throw Error("Invalid");
     }
     add({userID, password, username, privilege});
 }
