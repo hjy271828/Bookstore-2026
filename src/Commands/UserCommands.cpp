@@ -1,5 +1,6 @@
 #include "Commands/UserCommands.hpp"
 #include "UsersManager.hpp"
+#include "Exception.hpp"
 
 int LoginCommand::requiredPrivilege() const { return 0; }
 void LoginCommand::execute(Server& server) {
@@ -19,6 +20,9 @@ RegisterCommand::~RegisterCommand() {}
 
 int UserAddCommand::requiredPrivilege() const { return 3; }
 void UserAddCommand::execute(Server& server) {
+    if (UsersManager::cur_privilege() <= privilege) {
+        throw Error("Invalid");
+    }
     server.user().useradd(userID, password, username, privilege);
 }
 UserAddCommand::~UserAddCommand() {}

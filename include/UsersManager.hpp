@@ -9,12 +9,13 @@ class UsersManager {
    private:
     FileManager<User> file_manager_;
     BlockList<int, FixedString<30>> block_list_;
-    std::vector<Session> session_stack_;  // not using std::stack, because we
-                                          // need check account while deleting
+    static std::vector<Session>
+        session_stack_;  // not using std::stack, because we
+                         // need check account while deleting
     void add(User user);
 
    public:
-    int cur_privilege();
+    static int cur_privilege();
     UsersManager()
         : file_manager_("data/users.dat"),
           block_list_("data/user_head.dat", "data/user_body.dat") {

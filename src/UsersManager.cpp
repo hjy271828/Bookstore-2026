@@ -1,6 +1,8 @@
 #include "UsersManager.hpp"
 #include "Exception.hpp"
 
+std::vector<Session> UsersManager::session_stack_;
+
 void UsersManager::add(User user) {
     std::vector<int> find_in_existing = block_list_.findIndex(user.userID);
     if (!find_in_existing.empty()) {
@@ -101,8 +103,5 @@ void UsersManager::remove(FixedString<30> userID) {
 
 void UsersManager::useradd(FixedString<30> userID, FixedString<30> password,
                            FixedString<30> username, int privilege) {
-    if (cur_privilege() <= privilege) {
-        throw Error("Invalid");
-    }
     add({userID, password, username, privilege});
 }
