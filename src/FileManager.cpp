@@ -1,4 +1,5 @@
 #include "FileManager.hpp"
+#include "Type.hpp"
 
 template <typename T>
 T FileManager<T>::read(int number) {
@@ -17,13 +18,13 @@ void FileManager<T>::write(int number, const T& new_content) {
         return;
     }
     file.seekp(number * sizeof(T));
-    file.write(reinterpret_cast<char*>(&new_content), sizeof(T));
+    file.write(reinterpret_cast<const char*>(&new_content), sizeof(T));
 }
 
 template <typename T>
 int FileManager<T>::append(const T& new_content) {
     file.seekp(0, std::fstream::end);
-    file.write(reinterpret_cast<char*>(&new_content), sizeof(T));
+    file.write(reinterpret_cast<const char*>(&new_content), sizeof(T));
     return size() - 1;
 }
 
@@ -38,3 +39,5 @@ template <typename T>
 bool FileManager<T>::empty() {
     return size() == 0;
 }
+
+template class FileManager<User>;

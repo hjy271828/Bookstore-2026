@@ -1,4 +1,5 @@
 #include "BlockList.hpp"
+#include "Type.hpp"
 
 template <typename T_val, typename T_idx>
 void NodeHead<T_val, T_idx>::insertData(const Data<T_val, T_idx>& insert_data) {
@@ -383,7 +384,7 @@ void BlockList<T_val, T_idx>::deleteData(
         cur_body.deleteData(delete_data, cur_head.elem_cnt, new_max_elem);
 
     if (success_delete) {
-        cur_head.deleteData(delete_data, new_max_elem);
+        cur_head.deleteData(new_max_elem);
         head_file.seekp(delete_head_pos);
         head_file.write(reinterpret_cast<char*>(&cur_head),
                         sizeof(NodeHead<T_val, T_idx>));
@@ -403,3 +404,7 @@ void BlockList<T_val, T_idx>::deleteData(
         }
     }
 }
+
+template class BlockList<int, FixedString<30>>;
+template class NodeHead<int, FixedString<30>>;
+template class NodeBody<int, FixedString<30>>;

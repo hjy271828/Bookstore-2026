@@ -8,6 +8,19 @@ template <typename T_val, typename T_idx>
 struct Data {
     T_val value;
     T_idx index;
+    bool operator>(const Data& another) const {
+        if (index != another.index) {
+            return index > another.index;
+        }
+        return value > another.value;
+    }
+    bool operator<(const Data& another) const { return another > (*this); }
+    bool operator>=(const Data& another) const { return !((*this) < another); }
+    bool operator<=(const Data& another) const { return !((*this) > another); }
+    bool operator==(const Data& another) const {
+        return index == another.index && value == another.value;
+    }
+    bool operator!=(const Data& another) const { return !((*this) == another); }
 };
 
 template <typename T_val, typename T_idx>

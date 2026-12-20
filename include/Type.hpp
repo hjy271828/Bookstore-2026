@@ -12,7 +12,7 @@ class FixedString {
     FixedString();
     FixedString(const std::string& input_str);
     FixedString(const Token& token);
-    void operator=(const std::string& input_str) const;
+    void operator=(const std::string& input_str);
     bool operator==(const std::string& another) const;
     bool operator==(const FixedString& another) const;
     bool operator!=(const FixedString& another) const;
@@ -20,7 +20,10 @@ class FixedString {
     bool operator>(const FixedString& another) const;
     bool operator>=(const FixedString& another) const;
     bool operator<=(const FixedString& another) const;
-    int size();
+    char& operator[](std::size_t i);
+    const char& operator[](std::size_t i) const;
+
+    int size() const;
 };
 
 struct User {
