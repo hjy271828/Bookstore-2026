@@ -57,7 +57,7 @@ class NodeBody {
     bool deleteData(const Data<T_val, T_idx>& data, int body_size,
                     Data<T_val, T_idx>& new_max_elem);
 
-    bool findIndex(T_idx index, int body_size,
+    bool findIndex(const T_idx& index, int body_size,
                    std::vector<T_val>& find_results);
 };
 
@@ -73,7 +73,7 @@ class BlockList {
 
     int findDataDeleteHeadPos(const Data<T_val, T_idx>& delete_data);
 
-    int findIndexHead(T_idx index);
+    int findIndexHead(const T_idx& index);
 
     void insertHead(const NodeHead<T_val, T_idx>& new_head);
 
@@ -119,7 +119,7 @@ class BlockList {
 
     void insertData(const Data<T_val, T_idx>& insert_data);
 
-    std::vector<T_val> findIndex(T_idx index);
+    std::vector<T_val> findIndex(const T_idx& index);
 
     void deleteData(const Data<T_val, T_idx>& delete_data);
 

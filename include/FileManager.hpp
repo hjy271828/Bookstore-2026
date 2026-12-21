@@ -9,7 +9,7 @@ class FileManager {
     std::fstream file;
 
    public:
-    FileManager(std::string file_name) {
+    FileManager(const std::string& file_name) {
         std::filesystem::path p(file_name);
         if (p.has_parent_path()) {
             std::filesystem::create_directories(p.parent_path());

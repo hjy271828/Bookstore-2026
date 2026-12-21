@@ -71,7 +71,7 @@ bool NodeBody<T_val, T_idx>::deleteData(const Data<T_val, T_idx>& data,
 }
 
 template <typename T_val, typename T_idx>
-bool NodeBody<T_val, T_idx>::findIndex(T_idx index, int body_size,
+bool NodeBody<T_val, T_idx>::findIndex(const T_idx& index, int body_size,
                                        std::vector<T_val>& find_results) {
     int find = -1;
     int l = 0, r = body_size - 1;
@@ -135,7 +135,7 @@ int BlockList<T_val, T_idx>::findDataInsertHeadPos(
 }
 
 template <typename T_val, typename T_idx>
-int BlockList<T_val, T_idx>::findIndexHead(T_idx index) {
+int BlockList<T_val, T_idx>::findIndexHead(const T_idx& index) {
     head_file.seekg(0, std::fstream::beg);
     NodeHead<T_val, T_idx> cur_node_head;
     head_file.read(reinterpret_cast<char*>(&cur_node_head),
@@ -322,7 +322,7 @@ void BlockList<T_val, T_idx>::merge(int cur_head_pos) {
 }
 
 template <typename T_val, typename T_idx>
-std::vector<T_val> BlockList<T_val, T_idx>::findIndex(T_idx index) {
+std::vector<T_val> BlockList<T_val, T_idx>::findIndex(const T_idx& index) {
     std::vector<T_val> find_results;
     bool find_it = false;
     head_file.seekg(0, std::fstream::end);

@@ -9,8 +9,8 @@ class LoginCommand : public Command {
     std::optional<FixedString<30>> password;
 
    public:
-    LoginCommand(FixedString<30> userID,
-                 std::optional<FixedString<30>> password)
+    LoginCommand(const FixedString<30>& userID,
+                 const std::optional<FixedString<30>>& password)
         : userID(userID), password(password) {}
     int requiredPrivilege() const override;
     void execute(Server& server) override;
@@ -32,8 +32,9 @@ class RegisterCommand : public Command {
     FixedString<30> username;
 
    public:
-    RegisterCommand(FixedString<30> userID, FixedString<30> password,
-                    FixedString<30> username)
+    RegisterCommand(const FixedString<30>& userID,
+                    const FixedString<30>& password,
+                    const FixedString<30>& username)
         : userID(userID), password(password), username(username) {}
     int requiredPrivilege() const override;
     void execute(Server& server) override;
@@ -47,9 +48,9 @@ class PasswdCommand : public Command {
     std::optional<FixedString<30>> CurrentPassword;
 
    public:
-    PasswdCommand(FixedString<30> userID,
-                  std::optional<FixedString<30>> CurrentPassword,
-                  FixedString<30> NewPassword)
+    PasswdCommand(const FixedString<30>& userID,
+                  const std::optional<FixedString<30>>& CurrentPassword,
+                  const FixedString<30>& NewPassword)
         : userID(userID),
           NewPassword(NewPassword),
           CurrentPassword(CurrentPassword) {}
@@ -66,8 +67,9 @@ class UserAddCommand : public Command {
     int privilege;
 
    public:
-    UserAddCommand(FixedString<30> userID, FixedString<30> password,
-                   int privilege, FixedString<30> username)
+    UserAddCommand(const FixedString<30>& userID,
+                   const FixedString<30>& password, int privilege,
+                   const FixedString<30>& username)
         : userID(userID),
           password(password),
           username(username),
@@ -82,7 +84,7 @@ class DeleteCommand : public Command {
     FixedString<30> userID;
 
    public:
-    DeleteCommand(FixedString<30> userID) : userID(userID) {}
+    DeleteCommand(const FixedString<30>& userID) : userID(userID) {}
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~DeleteCommand() override;
