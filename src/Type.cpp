@@ -1,8 +1,11 @@
 #include "Type.hpp"
 #include <cstring>
+#include "Exception.hpp"
 
 template <int capacity>
-FixedString<capacity>::FixedString() {}
+FixedString<capacity>::FixedString() {
+    str[0] = '\0';
+}
 
 template <int capacity>
 FixedString<capacity>::FixedString(const std::string& input_str) {
@@ -107,6 +110,20 @@ bool FixedString<capacity>::operator<=(const FixedString& another) const {
 template <int capacity>
 int FixedString<capacity>::size() const {
     return strlen(str);
+};
+
+template <int capacity>
+FixedString<capacity> FixedString<capacity>::subFixedStr(int start,
+                                                         int length) const {
+    if (length <= 0 || start < 0 || start + length - 1 >= capacity) {
+        throw Error("Invalid");
+    }
+    FixedString<capacity> sub_str;
+    for (int i = start; i < start + length; ++i) {
+        sub_str[i - start] = str[i];
+    }
+    sub_str[length] = '\0';
+    return sub_str;
 };
 
 template class FixedString<30>;

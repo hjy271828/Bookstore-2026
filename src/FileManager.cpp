@@ -1,10 +1,11 @@
 #include "FileManager.hpp"
 #include "Type.hpp"
+#include "Exception.hpp"
 
 template <typename T>
 T FileManager<T>::read(int number) {
     if (number < 0 || number > size() - 1) {
-        // TODO: throw
+        throw Error("Invalid");
     }
     T read_content;
     file.seekg(number * sizeof(T));
@@ -15,7 +16,7 @@ T FileManager<T>::read(int number) {
 template <typename T>
 void FileManager<T>::write(int number, const T& new_content) {
     if (number < 0 || number > size() - 1) {
-        return;
+        throw Error("Invalid");
     }
     file.seekp(number * sizeof(T));
     file.write(reinterpret_cast<const char*>(&new_content), sizeof(T));

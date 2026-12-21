@@ -23,6 +23,7 @@ class FixedString {
     bool operator<=(const FixedString& another) const;
     char& operator[](std::size_t i);
     const char& operator[](std::size_t i) const;
+    FixedString subFixedStr(int start, int length) const;
 
     int size() const;
 };
@@ -39,8 +40,8 @@ struct Book {
     FixedString<60> bookName;
     FixedString<60> author;
     FixedString<60> keyword;
-    size_t price;  // 原始价格乘100
-    size_t inventory;
+    size_t price = -1;  // 原始价格乘100
+    size_t inventory = -1;
 };
 
 struct BookChanges {

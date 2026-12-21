@@ -1,5 +1,6 @@
 #include "Utils.hpp"
 #include "Exception.hpp"
+#include <cstring>
 
 bool isDigit(char c) { return (c >= '0' && c <= '9'); }
 bool isLetter(char c) {
@@ -62,4 +63,21 @@ int parsePrivilege(const std::string& source) {
         default:
             throw Error("Invalid");
     }
+}
+
+std::vector<FixedString<60>> splitKeywords(const FixedString<60>& keywords) {
+    std::vector<FixedString<60>> splited;
+    int length = keywords.size();
+    int cursor = 0;
+    while (cursor < length) {
+        if (keywords[cursor] == '|') {
+            ++cursor;
+        }
+        int start = cursor;
+        while (cursor < length && keywords[cursor] != '|') {
+            ++cursor;
+        }
+        splited.push_back(keywords.subFixedStr(start, cursor - start));
+    }
+    return splited;
 }
