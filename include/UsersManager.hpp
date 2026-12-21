@@ -37,4 +37,7 @@ class UsersManager {
                         std::optional<FixedString<30>> CurrentPassword,
                         FixedString<30> NewPassword);
     void remove(FixedString<30> userID);
+
+    static int selectedBookNo();
+    void selectBook(int bookNo);
 };

@@ -3,6 +3,7 @@
 #include "Parser/UserParser.hpp"
 
 UsersManager& Server::user() { return users_manager_; }
+BooksManager& Server::book() { return books_manager_; }
 
 void Server::run() {
     std::string line;

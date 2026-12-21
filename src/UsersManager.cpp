@@ -105,3 +105,17 @@ void UsersManager::useradd(FixedString<30> userID, FixedString<30> password,
                            FixedString<30> username, int privilege) {
     add({userID, password, username, privilege});
 }
+
+int UsersManager::selectedBookNo() {
+    if (session_stack_.empty()) {
+        return -1;
+    }
+    return session_stack_[session_stack_.size() - 1].bookNo;
+}
+
+void UsersManager::selectBook(int bookNo) {
+    if (session_stack_.empty()) {
+        throw Error("Invalid");
+    }
+    session_stack_[session_stack_.size() - 1].bookNo = bookNo;
+}

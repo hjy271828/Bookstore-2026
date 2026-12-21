@@ -34,13 +34,13 @@ struct User {
     int privilege;
 };
 
-struct book {
+struct Book {
     FixedString<20> isbn;
     FixedString<60> bookName;
     FixedString<60> author;
     FixedString<60> keyword;
-    long long price;  // 原始价格乘100
-    long long inventory;
+    size_t price;  // 原始价格乘100
+    size_t inventory;
 };
 
 struct BookChanges {
@@ -48,7 +48,7 @@ struct BookChanges {
     std::optional<FixedString<60>> bookName;
     std::optional<FixedString<60>> author;
     std::optional<FixedString<60>> keyword;
-    std::optional<long long> price;
+    std::optional<size_t> price;
 };
 
 enum BookFilterType { ALL, ISBN, BOOKNAME, AUTHOR, KEYWORD };
