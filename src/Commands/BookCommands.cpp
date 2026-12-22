@@ -1,6 +1,7 @@
 #include "Commands/BookCommands.hpp"
 #include "BooksManager.hpp"
 #include "Exception.hpp"
+#include <iomanip>
 
 int SelectCommand::requiredPrivilege() const { return 3; }
 void SelectCommand::execute(Server& server) {
@@ -17,6 +18,7 @@ void ModifyCommand::execute(Server& server) {
     }
     server.book().modify(bookNo, changes);
 }
+ModifyCommand::~ModifyCommand() {}
 
 int ShowCommand::requiredPrivilege() const { return 1; }
 void ShowCommand::execute(Server& server) {
@@ -29,3 +31,28 @@ void ShowCommand::execute(Server& server) {
                   << "\t" << found_books[i].inventory << "\n";
     }
 }
+ShowCommand::~ShowCommand() {}
+
+int BuyCommand::requiredPrivilege() const { return 1; }
+void BuyCommand::execute(Server& server) {
+    if (quantity == 0) {
+        throw Error("Invalid");
+    }
+    Transaction transaction = server.book().buy(isbn, quantity);
+    transaction.userID = server.user().curUserID();
+    std::cout << std::fixed << std::setprecision(2)
+              << (double)transaction.totalCost / 100 << '\n';
+    // TODO
+}
+BuyCommand::~BuyCommand() {}
+
+int ImportCommand::requiredPrivilege() const { return 3; }
+void ImportCommand::execute(Server& server) {
+    if (quantity == 0 || cost == 0) {
+        throw Error("Invalid");
+    }
+    Transaction transaction = server.book().importBooks(bookNo, quantity, cost);
+    transaction.userID = server.user().curUserID();
+    // TODO
+}
+ImportCommand::~ImportCommand() {}

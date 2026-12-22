@@ -1,6 +1,8 @@
 #include "BooksManager.hpp"
+#include "UsersManager.hpp"
 #include "Exception.hpp"
 #include "Utils.hpp"
+#include <iomanip>
 
 int BooksManager::findOrCreate(const FixedString<20>& isbn) {
     std::vector<int> find_in_existing = isbn_index_.findIndex(isbn);
@@ -107,4 +109,42 @@ std::vector<Book> BooksManager::show(const BookFilter& filter) {
         found_books.push_back(book_file_.read(found_bookNo[i]));
     }
     return found_books;
+}
+
+Transaction BooksManager::buy(const FixedString<20>& isbn, size_t quantity) {
+    if (quantity == 0) {
+        throw Error("Invalid");
+    }
+    Transaction transaction;
+    std::vector<int> found_bookNo = isbn_index_.findIndex(isbn);
+    if (found_bookNo.empty() || found_bookNo.size() > 1) {
+        throw Error("Invalid");
+    }
+    int bookNo = found_bookNo[0];
+    Book cur_book = book_file_.read(bookNo);
+    if (cur_book.inventory < quantity) {
+        throw Error("Invalid");
+    }
+    cur_book.inventory -= quantity;
+    book_file_.write(bookNo, cur_book);
+    transaction.isbn = isbn;
+    transaction.totalCost = quantity * cur_book.price;
+    transaction.type = CommandType::BOOK_BUY;
+    transaction.quantity = quantity;
+    return transaction;
+}
+
+Transaction BooksManager::importBooks(int bookNo, size_t quantity,
+                                      size_t cost) {
+    Transaction transaction;
+    if (quantity == 0 || cost == 0) {
+        throw Error("Invalid");
+    }
+    Book cur_book = book_file_.read(bookNo);
+    cur_book.inventory += quantity;
+    transaction.quantity = quantity;
+    transaction.isbn = cur_book.isbn;
+    transaction.type = CommandType::BOOK_IMPORT;
+    transaction.totalCost = cost;
+    return transaction;
 }

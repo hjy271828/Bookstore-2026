@@ -41,4 +41,5 @@ class UsersManager {
 
     static int selectedBookNo();
     void selectBook(int bookNo);
+    FixedString<30> curUserID();
 };

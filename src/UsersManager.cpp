@@ -121,3 +121,10 @@ void UsersManager::selectBook(int bookNo) {
     }
     session_stack_[session_stack_.size() - 1].bookNo = bookNo;
 }
+
+FixedString<30> UsersManager::curUserID() {
+    if (session_stack_.empty()) {
+        throw Error("Invalid");
+    }
+    return session_stack_[session_stack_.size() - 1].userID;
+}
