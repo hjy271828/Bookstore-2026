@@ -18,4 +18,7 @@ class ModifyCommand : public Command {
 
    public:
     ModifyCommand(const BookChanges& changes) : changes(changes) {}
+    int requiredPrivilege() const override;
+    void execute(Server& server) override;
+    ~ModifyCommand() override;
 };
