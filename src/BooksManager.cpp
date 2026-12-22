@@ -72,3 +72,39 @@ void BooksManager::modify(int bookNo, const BookChanges& changes) {
     }
     book_file_.write(bookNo, new_book);
 }
+
+std::vector<Book> BooksManager::show(const BookFilter& filter) {
+    std::vector<Book> found_books;
+    std::vector<int> found_bookNo;
+    std::vector<FixedString<60>> splited_keywords;
+    switch (filter.filterType) {
+        case BookFilterType::ISBN:
+            found_bookNo =
+                isbn_index_.findIndex(std::get<FixedString<20>>(filter.value));
+            break;
+        case BookFilterType::AUTHOR:
+            found_bookNo = author_index_.findIndex(
+                std::get<FixedString<60>>(filter.value));
+            break;
+        case BookFilterType::BOOKNAME:
+            found_bookNo = bookname_index_.findIndex(
+                std::get<FixedString<60>>(filter.value));
+            break;
+        case BookFilterType::KEYWORD:
+            splited_keywords =
+                splitKeywords(std::get<FixedString<60>>(filter.value));
+            if (splited_keywords.size() == 0 || splited_keywords.size() > 1) {
+                throw Error("Invalid");
+            }
+            found_bookNo = keyword_index_.findIndex(splited_keywords[0]);
+            break;
+        case BookFilterType::ALL:
+            found_bookNo = isbn_index_.findAll();
+            break;
+    }
+    int found_cnt = found_bookNo.size();
+    for (int i = 0; i < found_cnt; ++i) {
+        found_books.push_back(book_file_.read(found_bookNo[i]));
+    }
+    return found_books;
+}

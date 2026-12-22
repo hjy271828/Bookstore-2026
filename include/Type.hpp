@@ -2,10 +2,14 @@
 #include <optional>
 #include <string>
 #include <cstddef>
+#include <variant>
 #include "Token.hpp"
 
 template <int capacity>
 class FixedString {
+    friend std::ostream operator<<(std::ostream& out,
+                                   const FixedString<capacity> FixedStr);
+
    private:
     char str[capacity + 1];
 
@@ -36,12 +40,12 @@ struct User {
 };
 
 struct Book {
-    FixedString<20> isbn;
-    FixedString<60> bookName;
-    FixedString<60> author;
-    FixedString<60> keyword;
-    size_t price = -1;  // 原始价格乘100
-    size_t inventory = -1;
+    FixedString<20> isbn{};
+    FixedString<60> bookName{};
+    FixedString<60> author{};
+    FixedString<60> keyword{};
+    size_t price = 0;  // 原始价格乘100
+    size_t inventory = 0;
 };
 
 struct BookChanges {
@@ -55,7 +59,7 @@ struct BookChanges {
 enum BookFilterType { ALL, ISBN, BOOKNAME, AUTHOR, KEYWORD };
 struct BookFilter {
     BookFilterType filterType;
-    FixedString<60> value;
+    std::variant<FixedString<20>, FixedString<60>> value;
 };
 
 enum CommandType {

@@ -59,6 +59,8 @@ class NodeBody {
 
     bool findIndex(const T_idx& index, int body_size,
                    std::vector<T_val>& find_results);
+
+    void findAll(int body_size, std::vector<T_val>& find_results);
 };
 
 template <typename T_val, typename T_idx>
@@ -120,6 +122,8 @@ class BlockList {
     void insertData(const Data<T_val, T_idx>& insert_data);
 
     std::vector<T_val> findIndex(const T_idx& index);
+
+    std::vector<T_val> findAll();
 
     void deleteData(const Data<T_val, T_idx>& delete_data);
 

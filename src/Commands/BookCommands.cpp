@@ -17,3 +17,15 @@ void ModifyCommand::execute(Server& server) {
     }
     server.book().modify(bookNo, changes);
 }
+
+int ShowCommand::requiredPrivilege() const { return 1; }
+void ShowCommand::execute(Server& server) {
+    std::vector<Book> found_books = server.book().show(filter);
+    int found_cnt = found_books.size();
+    for (int i = 0; i < found_cnt; ++i) {
+        std::cout << found_books[i].isbn << "\t" << found_books[i].bookName
+                  << "\t" << found_books[i].author << "\t"
+                  << found_books[i].keyword << "\t" << found_books[i].price
+                  << "\t" << found_books[i].inventory << "\n";
+    }
+}

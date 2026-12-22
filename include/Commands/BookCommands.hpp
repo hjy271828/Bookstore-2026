@@ -22,3 +22,14 @@ class ModifyCommand : public Command {
     void execute(Server& server) override;
     ~ModifyCommand() override;
 };
+
+class ShowCommand : public Command {
+   private:
+    BookFilter filter;
+
+   public:
+    ShowCommand(const BookFilter& filter) : filter(filter) {}
+    int requiredPrivilege() const override;
+    void execute(Server& server) override;
+    ~ShowCommand() override;
+};

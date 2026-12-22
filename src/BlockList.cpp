@@ -108,6 +108,14 @@ bool NodeBody<T_val, T_idx>::findIndex(const T_idx& index, int body_size,
 }
 
 template <typename T_val, typename T_idx>
+void NodeBody<T_val, T_idx>::findAll(int body_size,
+                                     std::vector<T_val>& find_results) {
+    for (int i = 0; i < body_size; ++i) {
+        find_results.push_back(arr[i].value);
+    }
+}
+
+template <typename T_val, typename T_idx>
 int BlockList<T_val, T_idx>::findDataInsertHeadPos(
     const Data<T_val, T_idx>& insert_data) {
     head_file.seekg(0, std::fstream::beg);
@@ -348,6 +356,35 @@ std::vector<T_val> BlockList<T_val, T_idx>::findIndex(const T_idx& index) {
         if (cur_head.max_elem.index > index) {
             break;
         }
+        int next_head_pos = cur_head.next_head_pos;
+        head_file.seekg(next_head_pos);
+        head_file.read(reinterpret_cast<char*>(&cur_head),
+                       sizeof(NodeHead<T_val, T_idx>));
+    }
+    return find_results;
+}
+
+template <typename T_val, typename T_idx>
+std::vector<T_val> BlockList<T_val, T_idx>::findAll() {
+    std::vector<T_val> find_results;
+    head_file.seekg(0, std::fstream::end);
+    if (head_file.tellg() == 0) {
+        return find_results;
+    }
+    NodeHead<T_val, T_idx> cur_head;
+    head_file.seekg(0);
+    head_file.read(reinterpret_cast<char*>(&cur_head),
+                   sizeof(NodeHead<T_val, T_idx>));
+    while (true) {
+        NodeBody<T_val, T_idx> cur_body;
+        body_file.seekg(cur_head.block_pos);
+        body_file.read(reinterpret_cast<char*>(&cur_body),
+                       sizeof(NodeBody<T_val, T_idx>));
+        cur_body.findAll(cur_head.elem_cnt, find_results);
+        if (cur_head.next_head_pos == -1) {
+            break;
+        }
+
         int next_head_pos = cur_head.next_head_pos;
         head_file.seekg(next_head_pos);
         head_file.read(reinterpret_cast<char*>(&cur_head),

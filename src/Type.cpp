@@ -1,6 +1,7 @@
 #include "Type.hpp"
 #include <cstring>
 #include "Exception.hpp"
+#include <iostream>
 
 template <int capacity>
 FixedString<capacity>::FixedString() {
@@ -125,5 +126,11 @@ FixedString<capacity> FixedString<capacity>::subFixedStr(int start,
     sub_str[length] = '\0';
     return sub_str;
 };
+
+template <int capacity>
+std::ostream operator<<(std::ostream& out,
+                        const FixedString<capacity> FixedStr) {
+    out << FixedStr.str;
+}
 
 template class FixedString<30>;
