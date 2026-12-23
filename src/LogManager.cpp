@@ -20,7 +20,7 @@ void LogManager::addTransaction(Transaction& transaction) {
     }
     finance_file_.append(std::move(transaction));
 }
-void LogManager::showFinance(std::optional<int> count) {
+void LogManager::showFinance(std::optional<size_t> count) {
     int existing_transaction_cnt = finance_file_.size();
     Transaction last_transaction;
     size_t total_income = 0;

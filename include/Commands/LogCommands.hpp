@@ -6,7 +6,7 @@ class ShowFinanceCommand : public Command {
     std::optional<int> count;
 
    public:
-    ShowFinanceCommand(std::optional<int> count) : count(count) {}
+    ShowFinanceCommand(std::optional<size_t> count) : count(count) {}
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ShowFinanceCommand() override;

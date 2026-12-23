@@ -10,6 +10,6 @@ class LogManager {
    public:
     LogManager() : finance_file_("data/transations.dat") {}
     void addTransaction(Transaction& transaction);
-    void showFinance(std::optional<int> count);
+    void showFinance(std::optional<size_t> count);
     void reportFinance();
 };
