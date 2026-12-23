@@ -27,8 +27,10 @@ void ShowCommand::execute(Server& server) {
     for (int i = 0; i < found_cnt; ++i) {
         std::cout << found_books[i].isbn << "\t" << found_books[i].bookName
                   << "\t" << found_books[i].author << "\t"
-                  << found_books[i].keyword << "\t" << found_books[i].price
-                  << "\t" << found_books[i].inventory << "\n";
+                  << found_books[i].keyword << "\t" << std::fixed
+                  << std::setprecision(2) << (double)found_books[i].price / 100
+                  << "\t" << std::fixed << std::setprecision(0)
+                  << found_books[i].inventory << "\n";
     }
 }
 ShowCommand::~ShowCommand() {}
