@@ -13,6 +13,7 @@ FixedString<60> parseBookName(const std::string& source);
 FixedString<60> parseAuthor(const std::string& source);
 FixedString<60> parseKeyword(const std::string& source);
 size_t parseQuantity(const std::string& source);
+size_t parseCount(const std::string& source);
 size_t parseMoney(const std::string& source);
 
 int parsePrivilege(const std::string& source);

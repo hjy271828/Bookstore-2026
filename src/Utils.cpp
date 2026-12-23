@@ -132,6 +132,9 @@ size_t parseQuantity(const std::string& source) {
     }
     return parsed_quantity;
 }
+
+size_t parseCount(const std::string& source) { return parseQuantity(source); }
+
 size_t parseMoney(const std::string& source) {
     size_t money = 0;
     int length = source.length();
