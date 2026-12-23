@@ -7,8 +7,8 @@
 
 template <int capacity>
 class FixedString {
-    friend std::ostream operator<<(std::ostream& out,
-                                   const FixedString<capacity> FixedStr);
+    friend std::ostream& operator<<(std::ostream& out,
+                                    const FixedString<capacity> FixedStr);
 
    private:
     char str[capacity + 1];

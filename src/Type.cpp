@@ -128,8 +128,8 @@ FixedString<capacity> FixedString<capacity>::subFixedStr(int start,
 };
 
 template <int capacity>
-std::ostream operator<<(std::ostream& out,
-                        const FixedString<capacity> FixedStr) {
+std::ostream& operator<<(std::ostream& out,
+                         const FixedString<capacity> FixedStr) {
     out << FixedStr.str;
 }
 
