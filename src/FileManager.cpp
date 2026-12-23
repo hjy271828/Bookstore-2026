@@ -43,3 +43,4 @@ bool FileManager<T>::empty() {
 
 template class FileManager<User>;
 template class FileManager<Book>;
+template class FileManager<Transaction>;

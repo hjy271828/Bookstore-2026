@@ -64,4 +64,6 @@ void LogManager::showFinance(std::optional<size_t> count) {
         }
     }
 }
-void LogManager::reportFinance() {}
+void LogManager::reportFinance() {
+    // TODO
+}
