@@ -248,7 +248,7 @@ void BlockList<T_val, T_idx>::divide(int cur_head_g_pos) {
     int second_size = cur_head.elem_cnt - first_size;
     NodeBody<T_val, T_idx> first_body, second_body;
     Data first_body_max_elem = cur_body.arr[first_size - 1];
-    Data second_body_max_elem = cur_body.arr[second_size - 1];
+    Data second_body_max_elem = cur_body.arr[cur_head.elem_cnt - 1];
     for (int i = 0; i < first_size; ++i) {
         first_body.arr[i] = cur_body.arr[i];
     }
