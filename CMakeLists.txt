@@ -18,9 +18,12 @@ set(SOURCES
     src/Token.cpp
     src/Type.cpp
     src/UsersManager.cpp
+    src/BooksManager.cpp
     src/Utils.cpp
     src/Commands/UserCommands.cpp
+    src/Commands/BookCommands.cpp
     src/Parser/UserParser.cpp
+    src/Parser/BookParser.cpp
 )
 
 add_executable(code ${SOURCES})
