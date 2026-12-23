@@ -19,11 +19,14 @@ set(SOURCES
     src/Type.cpp
     src/UsersManager.cpp
     src/BooksManager.cpp
+    src/LogManager.cpp
     src/Utils.cpp
     src/Commands/UserCommands.cpp
     src/Commands/BookCommands.cpp
+    src/Commands/LogCommands.cpp
     src/Parser/UserParser.cpp
     src/Parser/BookParser.cpp
+    src/Parser/LogParser.cpp
 )
 
 add_executable(code ${SOURCES})
