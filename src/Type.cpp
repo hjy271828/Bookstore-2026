@@ -127,13 +127,6 @@ FixedString<capacity> FixedString<capacity>::subFixedStr(int start,
     return sub_str;
 };
 
-template <int capacity>
-std::ostream& operator<<(std::ostream& out,
-                         const FixedString<capacity> FixedStr) {
-    out << FixedStr.str;
-    return out;
-}
-
 template class FixedString<20>;
 template class FixedString<30>;
 template class FixedString<60>;
