@@ -133,4 +133,6 @@ std::ostream& operator<<(std::ostream& out,
     out << FixedStr.str;
 }
 
+template class FixedString<20>;
 template class FixedString<30>;
+template class FixedString<60>;
