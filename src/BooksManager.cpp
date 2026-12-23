@@ -2,7 +2,7 @@
 #include "UsersManager.hpp"
 #include "Exception.hpp"
 #include "Utils.hpp"
-#include <iomanip>
+#include <algorithm>
 
 int BooksManager::findOrCreate(const FixedString<20>& isbn) {
     std::vector<int> find_in_existing = isbn_index_.findIndex(isbn);
@@ -108,6 +108,10 @@ std::vector<Book> BooksManager::show(const BookFilter& filter) {
     for (int i = 0; i < found_cnt; ++i) {
         found_books.push_back(book_file_.read(found_bookNo[i]));
     }
+    std::sort(found_books.begin(), found_books.end(),
+              [](const auto& book_a, const auto& book_b) {
+                  return book_a.isbn < book_b.isbn;
+              });
     return found_books;
 }
 
