@@ -24,6 +24,10 @@ int ShowCommand::requiredPrivilege() const { return 1; }
 void ShowCommand::execute(Server& server) {
     std::vector<Book> found_books = server.book().show(filter);
     int found_cnt = found_books.size();
+    if (found_cnt == 0) {
+        std::cout << '\n';
+        return;
+    }
     for (int i = 0; i < found_cnt; ++i) {
         std::cout << found_books[i].isbn << "\t" << found_books[i].bookName
                   << "\t" << found_books[i].author << "\t"
