@@ -2,6 +2,7 @@
 #include "Exception.hpp"
 #include "Parser/UserParser.hpp"
 #include "Parser/BookParser.hpp"
+#include "Parser/LogParser.hpp"
 
 UsersManager& Server::user() { return users_manager_; }
 BooksManager& Server::book() { return books_manager_; }
@@ -35,6 +36,7 @@ void Server::run() {
 
 void Server::dispatch(TokenStream& tokens) {
     TokenType first_token_type = tokens.peek()->type;
+    Token second_token;
     std::unique_ptr<Command> cur_command;
     switch (first_token_type) {
         case TokenType::SU:
@@ -46,11 +48,27 @@ void Server::dispatch(TokenStream& tokens) {
             cur_command = UserParser::parse(tokens);
             break;
         case TokenType::SELECT:
-        case TokenType::SHOW:
         case TokenType::BUY:
         case TokenType::IMPORT:
         case TokenType::MODIFY:
             cur_command = BookParser::parse(tokens);
+            break;
+        case TokenType::SHOW:
+            if (tokens.size() < 2) {
+                cur_command = BookParser::parse(tokens);
+                break;
+            }
+            second_token = tokens.data()[1];
+            if (second_token.text == "finance") {
+                cur_command = LogParser::parse(tokens);
+                break;
+            } else {
+                cur_command = BookParser::parse(tokens);
+                break;
+            }
+        case TokenType::REPORT:
+        case TokenType::LOG:
+            cur_command = LogParser::parse(tokens);
             break;
         case TokenType::UNKNOWN:
             throw Error("Invalid");
