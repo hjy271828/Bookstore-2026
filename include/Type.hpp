@@ -56,7 +56,7 @@ struct BookChanges {
     std::optional<size_t> price;
 };
 
-enum BookFilterType { ALL, ISBN, BOOKNAME, AUTHOR, KEYWORD };
+enum class BookFilterType { ALL, ISBN, BOOKNAME, AUTHOR, KEYWORD, PRICE };
 struct BookFilter {
     BookFilterType filterType;
     std::variant<FixedString<20>, FixedString<60>> value;

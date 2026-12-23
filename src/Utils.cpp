@@ -1,6 +1,7 @@
 #include "Utils.hpp"
 #include "Exception.hpp"
 #include <cstring>
+#include <set>
 
 bool isDigit(char c) { return (c >= '0' && c <= '9'); }
 bool isLetter(char c) {
@@ -46,6 +47,127 @@ FixedString<30> parseUsername(const std::string& source) {
         }
     }
     return FixedString<30>(source);
+}
+FixedString<20> parseISBN(const std::string& source) {
+    int length = source.length();
+    if (length > 20 || length == 0) {
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < length; ++i) {
+        if (!isVisibleChar(source[i])) {
+            throw Error("Invalid");
+        }
+    }
+    return FixedString<20>(source);
+}
+FixedString<60> parseBookName(const std::string& source) {
+    int length = source.length();
+    if (length > 60 || length == 0) {
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < length; ++i) {
+        if ((!isVisibleChar(source[i])) || source[i] == '"') {
+            throw Error("Invalid");
+        }
+    }
+    return FixedString<60>(source);
+}
+FixedString<60> parseAuthor(const std::string& source) {
+    int length = source.length();
+    if (length > 60 || length == 0) {
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < length; ++i) {
+        if ((!isVisibleChar(source[i])) || source[i] == '"') {
+            throw Error("Invalid");
+        }
+    }
+    return FixedString<60>(source);
+}
+FixedString<60> parseKeyword(const std::string& source) {
+    int length = source.length();
+    if (length > 60 || length == 0) {
+        throw Error("Invalid");
+    }
+    if (source[0] == '|' || source[length - 1] == '|') {
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < length; ++i) {
+        if ((!isVisibleChar(source[i])) || source[i] == '"') {
+            throw Error("Invalid");
+        }
+    }
+    for (int i = 0; i < length - 1; ++i) {
+        if (source[i] == '|' && source[i + 1] == '|') {
+            throw Error("Invalid");
+        }
+    }
+    std::vector<FixedString<60>> splited_keywords = splitKeywords(source);
+    std::set<FixedString<60>> splited_keywords_set;
+    int splited_cnt = splited_keywords.size();
+    for (int i = 0; i < splited_cnt; ++i) {
+        splited_keywords_set.insert(splited_keywords[i]);
+    }
+    if (splited_keywords_set.size() < splited_keywords.size()) {
+        throw Error("Invalid");
+    }
+    return FixedString<60>(source);
+}
+size_t parseQuantity(const std::string& source) {
+    int length = source.length();
+    if (length > 10 || length == 0) {
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < length; ++i) {
+        if (!isDigit(source[i])) {
+            throw Error("Invalid");
+        }
+    }
+    size_t parsed_quantity = 0;
+    for (int i = 0; i < length; ++i) {
+        parsed_quantity = parsed_quantity * 10 + (source[i] - '0');
+    }
+    if (parsed_quantity > 2147483647 || parsed_quantity == 0) {
+        throw Error("Invalid");
+    }
+    return parsed_quantity;
+}
+size_t parseMoney(const std::string& source) {
+    size_t money = 0;
+    int length = source.length();
+    if (length > 13 || length == 0) {
+        throw Error("Invalid");
+    }
+    int dot_pos = length;
+    for (int i = 0; i < length; ++i) {
+        if (source[i] == '.') {
+            if (dot_pos != length) {
+                throw Error("Invalid");
+            }
+            dot_pos = i;
+        }
+        if ((!isDigit(source[i])) && source[i] != '.') {
+            throw Error("Invalid");
+        }
+    }
+    if (dot_pos == 0) {
+        throw Error("Invalid");
+    }
+    if (dot_pos != length &&
+        (length - dot_pos < 2 || length - dot_pos > 3)) {  // 只可能是 2，3
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < dot_pos; ++i) {
+        money = money * 10 + (source[i] - '0');
+    }
+    money *= 100;
+    if (dot_pos + 1 < length) {
+        money += 10 * (source[dot_pos + 1] - '0');
+    }
+    if (dot_pos + 2 < length) {
+        money += source[dot_pos + 2] - '0';
+    }
+    return money;
 }
 int parsePrivilege(const std::string& source) {
     if (source.length() > 1 || source.length() == 0) {

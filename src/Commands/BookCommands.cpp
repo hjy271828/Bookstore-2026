@@ -51,6 +51,10 @@ void ImportCommand::execute(Server& server) {
     if (quantity == 0 || cost == 0) {
         throw Error("Invalid");
     }
+    int bookNo = server.user().selectedBookNo();
+    if (bookNo == -1) {
+        throw Error("Invalid");
+    }
     Transaction transaction = server.book().importBooks(bookNo, quantity, cost);
     transaction.userID = server.user().curUserID();
     // TODO

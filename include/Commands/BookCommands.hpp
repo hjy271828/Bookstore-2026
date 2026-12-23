@@ -49,13 +49,12 @@ class BuyCommand : public Command {
 
 class ImportCommand : public Command {
    private:
-    int bookNo;
     size_t quantity;
     size_t cost;
 
    public:
-    ImportCommand(int bookNo, size_t quantity, size_t cost)
-        : bookNo(bookNo), quantity(quantity), cost(cost) {}
+    ImportCommand(size_t quantity, size_t cost)
+        : quantity(quantity), cost(cost) {}
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ImportCommand() override;
