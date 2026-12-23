@@ -5,6 +5,7 @@
 
 UsersManager& Server::user() { return users_manager_; }
 BooksManager& Server::book() { return books_manager_; }
+LogManager& Server::log() { return logs_manager_; }
 
 void Server::run() {
     std::string line;
