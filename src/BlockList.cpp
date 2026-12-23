@@ -445,3 +445,11 @@ void BlockList<T_val, T_idx>::deleteData(
 template class BlockList<int, FixedString<30>>;
 template class NodeHead<int, FixedString<30>>;
 template class NodeBody<int, FixedString<30>>;
+
+template class BlockList<int, FixedString<20>>;
+template class NodeHead<int, FixedString<20>>;
+template class NodeBody<int, FixedString<20>>;
+
+template class BlockList<int, FixedString<60>>;
+template class NodeHead<int, FixedString<60>>;
+template class NodeBody<int, FixedString<60>>;
