@@ -131,6 +131,7 @@ template <int capacity>
 std::ostream& operator<<(std::ostream& out,
                          const FixedString<capacity> FixedStr) {
     out << FixedStr.str;
+    return out;
 }
 
 template class FixedString<20>;
