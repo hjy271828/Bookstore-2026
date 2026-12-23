@@ -1,5 +1,6 @@
 #include "Commands/BookCommands.hpp"
 #include "BooksManager.hpp"
+#include "LogManager.hpp"
 #include "Exception.hpp"
 #include <iomanip>
 
@@ -48,7 +49,7 @@ void BuyCommand::execute(Server& server) {
     transaction.userID = server.user().curUserID();
     std::cout << std::fixed << std::setprecision(2)
               << (double)transaction.totalCost / 100 << '\n';
-    // TODO
+    server.log().addTransaction(transaction);
 }
 BuyCommand::~BuyCommand() {}
 
@@ -63,6 +64,6 @@ void ImportCommand::execute(Server& server) {
     }
     Transaction transaction = server.book().importBooks(bookNo, quantity, cost);
     transaction.userID = server.user().curUserID();
-    // TODO
+    server.log().addTransaction(transaction);
 }
 ImportCommand::~ImportCommand() {}
