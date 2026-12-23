@@ -142,6 +142,7 @@ Transaction BooksManager::importBooks(int bookNo, size_t quantity,
     }
     Book cur_book = book_file_.read(bookNo);
     cur_book.inventory += quantity;
+    book_file_.write(bookNo, cur_book);
     transaction.quantity = quantity;
     transaction.isbn = cur_book.isbn;
     transaction.type = CommandType::BOOK_IMPORT;
