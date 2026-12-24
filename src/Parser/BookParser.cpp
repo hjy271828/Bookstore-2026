@@ -93,10 +93,21 @@ std::unique_ptr<Command> BookParser::parseShow(TokenStream& tokens) {
             throw Error("Invalid");
         }
         filter.filterType = cur_option.first;
-        if (cur_option.first == BookFilterType::ISBN) {
-            filter.value = FixedString<20>(cur_option.second);
-        } else {
-            filter.value = FixedString<60>(cur_option.second);
+        switch (cur_option.first) {
+            case BookFilterType::ISBN:
+                filter.value = parseISBN(cur_option.second);
+                break;
+            case BookFilterType::BOOKNAME:
+                filter.value = parseBookName(cur_option.second);
+                break;
+            case BookFilterType::AUTHOR:
+                filter.value = parseAuthor(cur_option.second);
+                break;
+            case BookFilterType::KEYWORD:
+                filter.value = parseKeyword(cur_option.second);
+                break;
+            default:
+                throw Error("Invalid");
         }
         return std::make_unique<ShowCommand>(filter);
     }
