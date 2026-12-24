@@ -12,7 +12,7 @@ template <int capacity>
 FixedString<capacity>::FixedString(const std::string& input_str) {
     int length = input_str.length();
     if (length > capacity) {
-        return;
+        throw Error("Invalid");
     }
     for (int i = 0; i < length; ++i) {
         str[i] = input_str[i];
@@ -29,7 +29,7 @@ template <int capacity>
 void FixedString<capacity>::operator=(const std::string& input_str) {
     int length = input_str.length();
     if (length > capacity) {
-        return;
+        throw Error("Invalid");
     }
     for (int i = 0; i < length; ++i) {
         str[i] = input_str[i];
