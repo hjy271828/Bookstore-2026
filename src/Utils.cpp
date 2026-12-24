@@ -133,7 +133,25 @@ size_t parseQuantity(const std::string& source) {
     return parsed_quantity;
 }
 
-size_t parseCount(const std::string& source) { return parseQuantity(source); }
+size_t parseCount(const std::string& source) {
+    int length = source.length();
+    if (length > 10 || length == 0) {
+        throw Error("Invalid");
+    }
+    for (int i = 0; i < length; ++i) {
+        if (!isDigit(source[i])) {
+            throw Error("Invalid");
+        }
+    }
+    size_t parsed_count = 0;
+    for (int i = 0; i < length; ++i) {
+        parsed_count = parsed_count * 10 + (source[i] - '0');
+    }
+    if (parsed_count > 2147483647) {
+        throw Error("Invalid");
+    }
+    return parsed_count;
+}
 
 size_t parseMoney(const std::string& source) {
     size_t money = 0;
