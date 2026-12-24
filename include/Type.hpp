@@ -103,12 +103,12 @@ struct Transaction {
 struct Operation {
     size_t opNo;
     FixedString<30> userID;
-    FixedString<20> isbn;
     int privilege;
-    CommandType command_type;
+    CommandType type;
     FixedString<64> target;
     FixedString<256> args;
     bool success;
+    size_t timestamp;
 };
 
 struct Session {
