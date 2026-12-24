@@ -1,4 +1,5 @@
 #include "Lexer.hpp"
+#include "Exception.hpp"
 
 #include <string>
 #include <unordered_map>
@@ -28,6 +29,9 @@ TokenStream Lexer::tokenize(const std::string& line) const {
     while (column < line.size()) {
         char ch = line[column];
         if (std::isspace(static_cast<int>(ch))) {
+            if (ch != ' ') {
+                throw Error("Invalid");
+            }
             ++column;
             continue;
         }
