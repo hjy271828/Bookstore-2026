@@ -111,6 +111,7 @@ void BuyCommand::execute(Server& server) {
     }
     Transaction transaction = server.book().buy(isbn, quantity);
     transaction.userID = server.user().curUserID();
+    transaction.opNo = server.log().nextOperationNo();
     std::cout << std::fixed << std::setprecision(2)
               << (double)transaction.totalCost / 100 << '\n';
     server.log().addTransaction(transaction);
@@ -133,6 +134,7 @@ void ImportCommand::execute(Server& server) {
     }
     Transaction transaction = server.book().importBooks(bookNo, quantity, cost);
     transaction.userID = server.user().curUserID();
+    transaction.opNo = server.log().nextOperationNo();
     server.log().addTransaction(transaction);
 }
 ImportCommand::~ImportCommand() {}
