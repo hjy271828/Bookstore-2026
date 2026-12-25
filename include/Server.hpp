@@ -11,7 +11,7 @@ class Server {
     BooksManager books_manager_{};
     LogManager logs_manager_{};
     Lexer Lexer_{};
-    void dispatch(TokenStream& tokens);
+    void dispatch(TokenStream& tokens, Operation& operation);
 
    public:
     Server() {}

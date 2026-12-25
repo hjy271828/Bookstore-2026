@@ -14,6 +14,15 @@ void Server::run() {
         if (line.empty()) {
             continue;
         }
+        Operation new_operation;
+        new_operation.opNo = logs_manager_.nextOperationNo();
+        if (users_manager_.isGuest()) {
+            new_operation.userID = FixedString<30>("Guest");
+        } else {
+            new_operation.userID = users_manager_.curUserID();
+        }
+        new_operation.privilege = users_manager_.cur_privilege();
+        new_operation.success = false;
         try {
             TokenStream new_tokens(Lexer_.tokenize(line));
             if (new_tokens.empty()) {
@@ -27,14 +36,16 @@ void Server::run() {
                 }
                 return;
             }
-            dispatch(new_tokens);
+            dispatch(new_tokens, new_operation);
+            new_operation.success = true;
         } catch (const Error& e) {
             std::cout << e.message() << "\n";
         }
+        logs_manager_.addOperation(new_operation);
     }
 }
 
-void Server::dispatch(TokenStream& tokens) {
+void Server::dispatch(TokenStream& tokens, Operation& operation) {
     TokenType first_token_type = tokens.peek()->type;
     Token second_token;
     std::unique_ptr<Command> cur_command;
@@ -75,6 +86,7 @@ void Server::dispatch(TokenStream& tokens) {
         default:
             throw Error("Invalid");
     }
+    cur_command->fillOperation(operation, *this);
     if (users_manager_.cur_privilege() < cur_command->requiredPrivilege()) {
         throw Error("Invalid");
     }

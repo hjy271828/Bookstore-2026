@@ -128,3 +128,5 @@ FixedString<30> UsersManager::curUserID() {
     }
     return session_stack_[session_stack_.size() - 1].userID;
 }
+
+bool UsersManager::isGuest() { return session_stack_.empty(); }
