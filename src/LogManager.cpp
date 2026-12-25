@@ -88,7 +88,7 @@ void LogManager::reportFinance() {
     const int EXPENSE_WIDTH = 13;
     const int TABLE_WIDTH = ID_WIDTH + OPERATOR_WIDTH + TYPE_WIDTH +
                             ISBN_WIDTH + QUANTITY_WIDTH + INCOME_WIDTH +
-                            EXPENSE_WIDTH + 7 * DIVIDE_WIDTH;
+                            EXPENSE_WIDTH + 8 * DIVIDE_WIDTH;
 
     std::cout << std::string(TABLE_WIDTH, '=') << '\n';
     std::cout << std::string((TABLE_WIDTH - 16) / 2, ' ') << "FINANCIAL REPORT"
@@ -160,8 +160,9 @@ void LogManager::reportFinance() {
                              ' ');
     std::cout << std::right << std::setw(INCOME_WIDTH)
               << formatMoney(total_income);
-    std::cout << std::right << std::setw(EXPENSE_WIDTH)
-              << formatMoney(total_expense) << "\n\n";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(EXPENSE_WIDTH) << formatMoney(total_expense)
+              << "\n\n";
 
     std::cout << std::string(DIVIDE_WIDTH, ' ') << "Financial Summary" << '\n';
     std::cout << std::string(TABLE_WIDTH, '-') << '\n';
@@ -194,4 +195,5 @@ void LogManager::reportFinance() {
                   << std::setw(20)
                   << ("-" + formatMoney(total_expense - total_income)) << "\n";
     }
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
 }
