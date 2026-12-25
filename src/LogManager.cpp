@@ -74,8 +74,8 @@ void LogManager::showFinance(std::optional<size_t> count) {
 }
 void LogManager::reportFinance() {
     int finance_cnt = finance_file_.size();
-    int total_income = 0;
-    int total_expense = 0;
+    size_t total_income = 0;
+    size_t total_expense = 0;
     int buy_cnt = 0;
     int import_cnt = 0;
     const int DIVIDE_WIDTH = 2;
