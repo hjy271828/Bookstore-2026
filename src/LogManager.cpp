@@ -79,29 +79,36 @@ void LogManager::reportFinance() {
     int buy_cnt = 0;
     int import_cnt = 0;
     const int DIVIDE_WIDTH = 2;
-    const int ID_WIDTH = DIVIDE_WIDTH + 6;
-    const int OPERATOR_WIDTH = DIVIDE_WIDTH + 30;
-    const int TYPE_WIDTH = DIVIDE_WIDTH + 6;
-    const int ISBN_WIDTH = DIVIDE_WIDTH + 20;
-    const int QUANTITY_WIDTH = DIVIDE_WIDTH + 10;
-    const int INCOME_WIDTH = DIVIDE_WIDTH + 13;
-    const int EXPENSE_WIDTH = DIVIDE_WIDTH + 13;
+    const int ID_WIDTH = 6;
+    const int OPERATOR_WIDTH = 30;
+    const int TYPE_WIDTH = 6;
+    const int ISBN_WIDTH = 20;
+    const int QUANTITY_WIDTH = 10;
+    const int INCOME_WIDTH = 13;
+    const int EXPENSE_WIDTH = 13;
     const int TABLE_WIDTH = ID_WIDTH + OPERATOR_WIDTH + TYPE_WIDTH +
                             ISBN_WIDTH + QUANTITY_WIDTH + INCOME_WIDTH +
-                            EXPENSE_WIDTH;
+                            EXPENSE_WIDTH + 7 * DIVIDE_WIDTH;
 
     std::cout << std::string(TABLE_WIDTH, '=') << '\n';
     std::cout << std::string((TABLE_WIDTH - 16) / 2, ' ') << "FINANCIAL REPORT"
               << '\n';
     std::cout << std::string(TABLE_WIDTH, '=') << '\n';
 
-    std::cout << std::right << std::setw(ID_WIDTH) << "ID";
-    std::cout << std::left << std::setw(OPERATOR_WIDTH) << "Operator";
-    std::cout << std::left << std::setw(TYPE_WIDTH) << "Type";
-    std::cout << std::left << std::setw(ISBN_WIDTH) << "ISBN";
-    std::cout << std::right << std::setw(QUANTITY_WIDTH) << "Quantity";
-    std::cout << std::right << std::setw(INCOME_WIDTH) << "Income";
-    std::cout << std::right << std::setw(EXPENSE_WIDTH) << "Expense"
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(ID_WIDTH) << "ID";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(OPERATOR_WIDTH) << "Operator";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(TYPE_WIDTH) << "Type";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(ISBN_WIDTH) << "ISBN";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(QUANTITY_WIDTH) << "Quantity";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << "Income";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(EXPENSE_WIDTH) << "Expense"
               << "\n";
 
     std::cout << std::string(TABLE_WIDTH, '-') << '\n';
@@ -128,22 +135,28 @@ void LogManager::reportFinance() {
             buy_cnt++;
         }
 
-        std::cout << std::right << std::setw(ID_WIDTH) << ID;
-        std::cout << std::left << std::setw(OPERATOR_WIDTH) << Operator;
-        std::cout << std::left << std::setw(TYPE_WIDTH) << Type;
-        std::cout << std::left << std::setw(ISBN_WIDTH) << ISBN;
-        std::cout << std::right << std::setw(QUANTITY_WIDTH) << Quantity;
-        std::cout << std::right << std::setw(INCOME_WIDTH)
-                  << formatMoney(Income);
-        std::cout << std::right << std::setw(EXPENSE_WIDTH)
-                  << formatMoney(Expense) << "\n";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(ID_WIDTH) << ID;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(OPERATOR_WIDTH) << Operator;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(TYPE_WIDTH) << Type;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(ISBN_WIDTH) << ISBN;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(QUANTITY_WIDTH) << Quantity;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(INCOME_WIDTH) << formatMoney(Income);
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(EXPENSE_WIDTH) << formatMoney(Expense) << "\n";
     }
 
     std::cout << std::string(TABLE_WIDTH, '-') << '\n';
 
     std::cout << std::string(DIVIDE_WIDTH, ' ') << "TOTAL"
               << std::string(ID_WIDTH + OPERATOR_WIDTH + TYPE_WIDTH +
-                                 ISBN_WIDTH + QUANTITY_WIDTH - DIVIDE_WIDTH - 5,
+                                 ISBN_WIDTH + QUANTITY_WIDTH +
+                                 6 * DIVIDE_WIDTH - DIVIDE_WIDTH - 5,
                              ' ');
     std::cout << std::right << std::setw(INCOME_WIDTH)
               << formatMoney(total_income);
