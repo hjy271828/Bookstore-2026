@@ -18,3 +18,5 @@ size_t parseMoney(const std::string& source);
 
 int parsePrivilege(const std::string& source);
 std::vector<FixedString<60>> splitKeywords(const FixedString<60>& keywords);
+
+std::string formatMoney(size_t money);

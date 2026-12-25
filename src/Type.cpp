@@ -127,6 +127,11 @@ FixedString<capacity> FixedString<capacity>::subFixedStr(int start,
     return sub_str;
 };
 
+template <int capacity>
+std::string FixedString<capacity>::toString() const {
+    return std::string(str);
+}
+
 template class FixedString<20>;
 template class FixedString<30>;
 template class FixedString<60>;

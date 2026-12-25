@@ -153,3 +153,10 @@ Transaction BooksManager::importBooks(int bookNo, size_t quantity,
     transaction.totalCost = cost;
     return transaction;
 }
+
+FixedString<20> BooksManager::getISBN(int bookNo) {
+    if (bookNo == -1) {
+        throw Error("Invalid");
+    }
+    return book_file_.read(bookNo).isbn;
+}

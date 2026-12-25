@@ -224,3 +224,16 @@ std::vector<FixedString<60>> splitKeywords(const FixedString<60>& keywords) {
     }
     return splited;
 }
+
+std::string formatMoney(size_t money) {
+    std::string result;
+    size_t part_1 = money / 100;
+    size_t part_2 = money % 100;
+    result += std::to_string(part_1);
+    result += ".";
+    if (part_2 < 10) {
+        result += "0";
+    }
+    result += std::to_string(part_2);
+    return result;
+}

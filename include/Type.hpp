@@ -31,7 +31,7 @@ class FixedString {
     char& operator[](std::size_t i);
     const char& operator[](std::size_t i) const;
     FixedString subFixedStr(int start, int length) const;
-
+    std::string toString() const;
     int size() const;
 };
 
@@ -105,9 +105,9 @@ struct Operation {
     FixedString<30> userID;
     int privilege;
     CommandType type;
-    FixedString<64> target;
+    FixedString<60> target;
     FixedString<256> args;
-    bool success;
+    bool success = false;
     size_t timestamp;
 };
 

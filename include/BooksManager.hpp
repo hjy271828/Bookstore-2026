@@ -26,4 +26,5 @@ class BooksManager {
     void modify(int bookNo, const BookChanges& changes);
     Transaction buy(const FixedString<20>& isbn, size_t quantity);
     Transaction importBooks(int bookNo, size_t quantity, size_t cost);
+    FixedString<20> getISBN(int bookNo);
 };

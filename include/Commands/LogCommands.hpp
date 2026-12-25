@@ -10,6 +10,7 @@ class ShowFinanceCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ShowFinanceCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class ReportFinanceCommand : public Command {
@@ -18,6 +19,7 @@ class ReportFinanceCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ReportFinanceCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class ReportEmployeeCommand : public Command {
@@ -26,6 +28,7 @@ class ReportEmployeeCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ReportEmployeeCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 class LogCommand : public Command {
    public:
@@ -33,4 +36,5 @@ class LogCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~LogCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };

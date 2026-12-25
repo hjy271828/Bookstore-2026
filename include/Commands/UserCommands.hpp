@@ -15,6 +15,7 @@ class LoginCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~LoginCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class LogoutCommand : public Command {
@@ -23,6 +24,7 @@ class LogoutCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~LogoutCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class RegisterCommand : public Command {
@@ -39,6 +41,7 @@ class RegisterCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~RegisterCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class PasswdCommand : public Command {
@@ -57,6 +60,7 @@ class PasswdCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~PasswdCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class UserAddCommand : public Command {
@@ -77,6 +81,7 @@ class UserAddCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~UserAddCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class DeleteCommand : public Command {
@@ -88,4 +93,5 @@ class DeleteCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~DeleteCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };

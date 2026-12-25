@@ -10,6 +10,7 @@ class SelectCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~SelectCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class ModifyCommand : public Command {
@@ -21,6 +22,7 @@ class ModifyCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ModifyCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class ShowCommand : public Command {
@@ -32,6 +34,7 @@ class ShowCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ShowCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class BuyCommand : public Command {
@@ -45,6 +48,7 @@ class BuyCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~BuyCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
 
 class ImportCommand : public Command {
@@ -58,4 +62,5 @@ class ImportCommand : public Command {
     int requiredPrivilege() const override;
     void execute(Server& server) override;
     ~ImportCommand() override;
+    void fillOperation(Operation& op, Server& server) const override;
 };
