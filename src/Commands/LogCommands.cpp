@@ -17,7 +17,7 @@ void ShowFinanceCommand::fillOperation(Operation& op, Server& server) const {
 
 int ReportFinanceCommand::requiredPrivilege() const { return 7; }
 void ReportFinanceCommand::execute(Server& server) {
-    // TODD
+    server.log().reportFinance();
 }
 ReportFinanceCommand::~ReportFinanceCommand() {}
 void ReportFinanceCommand::fillOperation(Operation& op, Server& server) const {
