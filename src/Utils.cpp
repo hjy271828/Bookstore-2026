@@ -237,3 +237,44 @@ std::string formatMoney(size_t money) {
     result += std::to_string(part_2);
     return result;
 }
+
+std::string commandTypeToString(CommandType type) {
+    switch (type) {
+        case CommandType::USER_SU:
+            return "su";
+        case CommandType::USER_LOGOUT:
+            return "logout";
+        case CommandType::USER_REGISTER:
+            return "register";
+        case CommandType::USER_PASSWD:
+            return "passwd";
+        case CommandType::USER_USERADD:
+            return "useradd";
+        case CommandType::USER_DELETE:
+            return "delete";
+        case CommandType::BOOK_SELECT:
+            return "select";
+        case CommandType::BOOK_MODIFY:
+            return "modify";
+        case CommandType::BOOK_IMPORT:
+            return "import";
+        case CommandType::BOOK_BUY:
+            return "buy";
+        case CommandType::BOOK_SHOW:
+            return "show";
+        case CommandType::LOG_SHOW_FINANCE:
+            return "show finance";
+        case CommandType::LOG_REPORT_FINANCE:
+            return "report finance";
+        case CommandType::LOG_REPORT_EMPLOYEE:
+            return "report employee";
+        case CommandType::LOG_SHOW:
+            return "log";
+        case CommandType::UNKNOWN:
+            return "unknown";
+        case CommandType::EXIT:
+            return "exit";
+        case CommandType::QUIT:
+            return "QUIT";
+    }
+}

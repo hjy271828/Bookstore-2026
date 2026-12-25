@@ -85,7 +85,9 @@ enum CommandType {
     LOG_SHOW_FINANCE,
     LOG_SHOW,
     LOG_REPORT_FINANCE,
-    LOG_REPORT_EMPLOYEE
+    LOG_REPORT_EMPLOYEE,
+
+    UNKNOWN
 };
 
 struct Transaction {
