@@ -99,6 +99,9 @@ void ShowCommand::fillOperation(Operation& op, Server& server) const {
             op.args = FixedString<256>("filter=keyword");
             op.target = std::get<FixedString<60>>(filter.value);
             return;
+        case BookFilterType::ALL:
+            op.args = FixedString<256>("filter=all");
+            return;
         default:
             throw Error("Invalid");
     }
