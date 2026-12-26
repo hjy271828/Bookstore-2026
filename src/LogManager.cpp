@@ -370,6 +370,7 @@ void LogManager::showLog() {
     const int COMMAND_WIDTH = 8;
     const int TARGET_WIDTH = 60;
     const int DETAILS_WIDTH = 80;
+    const int SUCCESS_WIDTH = 10;
     const int TABLE_WIDTH = 144;
     const int INFORMATION_WIDTH = 12;
     const int INCOME_WIDTH = 13;
@@ -407,7 +408,10 @@ void LogManager::showLog() {
                   << cur_operation.privilege << ")";
         std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
                   << std::setw(COMMAND_WIDTH)
-                  << commandTypeToString(cur_operation.type) << '\n';
+                  << commandTypeToString(cur_operation.type);
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(SUCCESS_WIDTH)
+                  << (cur_operation.success ? "SUCCESS" : "FAILED") << '\n';
         std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
                   << std::left << std::setw(INFORMATION_WIDTH) << "Target";
         std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
@@ -459,7 +463,10 @@ void LogManager::showLog() {
                   << cur_operation.privilege << ")";
         std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
                   << std::setw(COMMAND_WIDTH)
-                  << commandTypeToString(cur_operation.type) << '\n';
+                  << commandTypeToString(cur_operation.type);
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(SUCCESS_WIDTH)
+                  << (cur_operation.success ? "SUCCESS" : "FAILED") << '\n';
         std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
                   << std::left << std::setw(INFORMATION_WIDTH) << "Target";
         std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
