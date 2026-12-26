@@ -26,7 +26,7 @@ void ReportFinanceCommand::fillOperation(Operation& op, Server& server) const {
 
 int ReportEmployeeCommand::requiredPrivilege() const { return 7; }
 void ReportEmployeeCommand::execute(Server& server) {
-    // TODD
+    server.log().reportEmployee();
 }
 ReportEmployeeCommand::~ReportEmployeeCommand() {}
 void ReportEmployeeCommand::fillOperation(Operation& op, Server& server) const {
