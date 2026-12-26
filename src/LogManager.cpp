@@ -371,7 +371,7 @@ void LogManager::showLog() {
     const int TARGET_WIDTH = 60;
     const int DETAILS_WIDTH = 80;
     const int TABLE_WIDTH = 144;
-    const int INFORMATION_WIDTH = 11;
+    const int INFORMATION_WIDTH = 12;
     const int INCOME_WIDTH = 13;
     const int SUMMARY_WIDTH = 34 - 13;
 
@@ -421,7 +421,8 @@ void LogManager::showLog() {
             std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
                       << std::left << std::setw(INFORMATION_WIDTH)
                       << "Transaction";
-            std::cout << (cur_transaction.type == CommandType::BOOK_BUY
+            std::cout << std::string(DIVIDE_WIDTH, ' ')
+                      << (cur_transaction.type == CommandType::BOOK_BUY
                               ? "INCOME"
                               : "EXPENSE")
                       << std::string(DIVIDE_WIDTH, ' ')
@@ -429,7 +430,8 @@ void LogManager::showLog() {
             std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
                       << std::left << std::setw(INFORMATION_WIDTH)
                       << "Cumulative";
-            std::cout << "+ " << formatMoney(cur_transaction.incomeSum) << " - "
+            std::cout << std::string(DIVIDE_WIDTH, ' ') << "+ "
+                      << formatMoney(cur_transaction.incomeSum) << " - "
                       << formatMoney(cur_transaction.expenseSum) << '\n';
 
             cur_operation_pos++;
