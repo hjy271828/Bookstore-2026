@@ -460,6 +460,8 @@ void LogManager::showLog() {
                   << std::left << std::setw(INFORMATION_WIDTH) << "Details";
         std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
                   << std::setw(DETAILS_WIDTH) << cur_operation.args << '\n';
+
+        cur_operation_pos++;
     }
 
     std::cout << std::string(TABLE_WIDTH, '-') << '\n';
