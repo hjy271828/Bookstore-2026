@@ -212,7 +212,7 @@ void LogManager::reportEmployee() {
     const int COMMAND_WIDTH = 8;
     const int TARGET_WIDTH = 60;
     const int STATUS_WIDTH = 8;
-    const int DETAILS_WIDTH = 80;
+    const int DETAILS_WIDTH = 60;
     const int TABLE_WIDTH =
         std::max(EMPLOYEE_WIDTH + TOTAL_WIDTH + SUCCESS_WIDTH + FAILED_WIDTH +
                      BUY_WIDTH + IMPORT_WIDTH + MODIFY_WIDTH + 8 * DIVIDE_WIDTH,
