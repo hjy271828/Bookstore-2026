@@ -339,6 +339,7 @@ void LogManager::reportEmployee() {
         std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
                   << std::setw(DETAILS_WIDTH) << "Details" << '\n';
 
+        std::cout << std::string(TABLE_WIDTH, '-') << '\n';
         int cur_employee_op_cnt =
             cur_employee.second.operation_positions.size();
         for (int i = 0; i < cur_employee_op_cnt; ++i) {
@@ -357,6 +358,7 @@ void LogManager::reportEmployee() {
             std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
                       << std::setw(DETAILS_WIDTH) << cur_operation.args << '\n';
         }
+        std::cout << std::string(TABLE_WIDTH, '-') << '\n';
     }
     std::cout << std::string(TABLE_WIDTH, '=') << '\n';
 }
