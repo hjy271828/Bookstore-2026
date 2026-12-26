@@ -364,5 +364,134 @@ void LogManager::reportEmployee() {
 }
 
 void LogManager::showLog() {
-    // TODO：
+    const int DIVIDE_WIDTH = 2;
+    const int OP_NO_WIDTH = 6 + 2;
+    const int OPERATOR_WIDTH = 30;
+    const int COMMAND_WIDTH = 8;
+    const int TARGET_WIDTH = 60;
+    const int DETAILS_WIDTH = 80;
+    const int TABLE_WIDTH = 144;
+    const int INFORMATION_WIDTH = 11;
+    const int INCOME_WIDTH = 13;
+    const int SUMMARY_WIDTH = 34 - 13;
+
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+    std::cout << std::string((TABLE_WIDTH - 10) / 2, ' ') << "SYSTEM LOG"
+              << '\n';
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+
+    int cur_operation_pos = 0;
+    int cur_transaction_pos = 0;
+    int success_cnt = 0;
+    int failed_cnt = 0;
+    size_t total_income = 0;
+    size_t total_expense = 0;
+    int total_operation_cnt = operation_file_.size();
+    int total_transaction_cnt = finance_file_.size();
+    if (total_transaction_cnt > 0) {
+        Transaction last_transaction =
+            finance_file_.read(total_transaction_cnt - 1);
+        total_income = last_transaction.incomeSum;
+        total_expense = last_transaction.expenseSum;
+    }
+    while (cur_transaction_pos < total_transaction_cnt) {
+        Operation cur_operation = operation_file_.read(cur_operation_pos);
+        Transaction cur_transaction = finance_file_.read(cur_transaction_pos);
+
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << "["
+                  << addZeroToNumber(cur_operation.opNo, OP_NO_WIDTH - 2)
+                  << ']';
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(OPERATOR_WIDTH) << cur_operation.userID;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << "("
+                  << cur_operation.privilege << ")";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(COMMAND_WIDTH)
+                  << commandTypeToString(cur_operation.type) << '\n';
+        std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
+                  << std::left << std::setw(INFORMATION_WIDTH) << "Target";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(TARGET_WIDTH) << cur_operation.target << '\n';
+        std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
+                  << std::left << std::setw(INFORMATION_WIDTH) << "Details";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(DETAILS_WIDTH) << cur_operation.args << '\n';
+
+        if (cur_operation.opNo == cur_transaction.opNo) {
+            std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
+                      << std::left << std::setw(INFORMATION_WIDTH)
+                      << "Transaction";
+            std::cout << (cur_transaction.type == CommandType::BOOK_BUY
+                              ? "INCOME"
+                              : "EXPENSE")
+                      << std::string(DIVIDE_WIDTH, ' ')
+                      << formatMoney(cur_transaction.totalCost) << '\n';
+            std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
+                      << std::left << std::setw(INFORMATION_WIDTH)
+                      << "Cumulative";
+            std::cout << "+ " << formatMoney(cur_transaction.incomeSum) << " - "
+                      << formatMoney(cur_transaction.expenseSum) << '\n';
+
+            cur_operation_pos++;
+            cur_transaction_pos++;
+        } else {
+            cur_operation_pos++;
+        }
+    }
+
+    while (cur_operation_pos < total_operation_cnt) {
+        Operation cur_operation = operation_file_.read(cur_operation_pos);
+
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << "["
+                  << addZeroToNumber(cur_operation.opNo, OP_NO_WIDTH - 2)
+                  << ']';
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(OPERATOR_WIDTH) << cur_operation.userID;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << "("
+                  << cur_operation.privilege << ")";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(COMMAND_WIDTH)
+                  << commandTypeToString(cur_operation.type) << '\n';
+        std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
+                  << std::left << std::setw(INFORMATION_WIDTH) << "Target";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(TARGET_WIDTH) << cur_operation.target << '\n';
+        std::cout << std::string(DIVIDE_WIDTH * 2 + OP_NO_WIDTH, ' ')
+                  << std::left << std::setw(INFORMATION_WIDTH) << "Details";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(DETAILS_WIDTH) << cur_operation.args << '\n';
+    }
+
+    std::cout << std::string(TABLE_WIDTH, '-') << '\n';
+    std::cout << std::string((TABLE_WIDTH - 14) / 2, ' ') << "SYSTEM SUMMARY"
+              << '\n';
+    std::cout << std::string(TABLE_WIDTH, '-') << '\n';
+
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(SUMMARY_WIDTH) << "Total Operations";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << total_operation_cnt << "\n";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(SUMMARY_WIDTH) << "Successful Operations";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << success_cnt << '\n';
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(SUMMARY_WIDTH) << "Failed Operations";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << failed_cnt << '\n';
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(SUMMARY_WIDTH) << "Total Transactions";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << total_transaction_cnt << "\n\n";
+
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(SUMMARY_WIDTH) << "Total Income";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << formatMoney(total_income) << '\n';
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(SUMMARY_WIDTH) << "Total Expense";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(INCOME_WIDTH) << formatMoney(total_expense) << '\n';
+
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
 }

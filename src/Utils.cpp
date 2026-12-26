@@ -278,3 +278,12 @@ std::string commandTypeToString(CommandType type) {
             return "QUIT";
     }
 }
+
+std::string addZeroToNumber(size_t number, int length) {
+    std::string result = std::to_string(number);
+    if (result.length() > length) {
+        throw Error("Invalid");
+    }
+    result = std::string(length - result.length(), '0') + result;
+    return result;
+}

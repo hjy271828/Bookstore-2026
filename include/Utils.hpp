@@ -23,3 +23,5 @@ std::vector<FixedString<60>> splitKeywords(const FixedString<60>& keywords);
 std::string formatMoney(size_t money);
 
 std::string commandTypeToString(CommandType type);
+
+std::string addZeroToNumber(size_t number, int length);
