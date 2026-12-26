@@ -2,6 +2,7 @@
 #include "Exception.hpp"
 #include "Utils.hpp"
 #include <iomanip>
+#include <map>
 
 void LogManager::addTransaction(Transaction& transaction) {
     int existing_transaction_cnt = finance_file_.size();
@@ -196,4 +197,170 @@ void LogManager::reportFinance() {
                   << ("-" + formatMoney(total_expense - total_income)) << "\n";
     }
     std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+}
+
+void LogManager::reportEmployee() {
+    const int DIVIDE_WIDTH = 2;
+    const int EMPLOYEE_WIDTH = 30;
+    const int TOTAL_WIDTH = 10;
+    const int SUCCESS_WIDTH = 10;
+    const int FAILED_WIDTH = 10;
+    const int BUY_WIDTH = 8;
+    const int IMPORT_WIDTH = 8;
+    const int MODIFY_WIDTH = 8;
+    const int OP_NO_WIDTH = 6;
+    const int COMMAND_WIDTH = 8;
+    const int TARGET_WIDTH = 60;
+    const int STATUS_WIDTH = 8;
+    const int DETAILS_WIDTH = 80;
+    const int TABLE_WIDTH =
+        std::max(EMPLOYEE_WIDTH + TOTAL_WIDTH + SUCCESS_WIDTH + FAILED_WIDTH +
+                     BUY_WIDTH + IMPORT_WIDTH + MODIFY_WIDTH + 8 * DIVIDE_WIDTH,
+                 OP_NO_WIDTH + COMMAND_WIDTH + TARGET_WIDTH + STATUS_WIDTH +
+                     DETAILS_WIDTH + 6 * DIVIDE_WIDTH);
+
+    std::map<FixedString<30>, EmployeeStats> employee_map;
+    int total_employee_op_cnt = 0;
+    int total_success_cnt = 0;
+    int total_failed_cnt = 0;
+    int total_buy_cnt = 0;
+    int total_import_cnt = 0;
+    int total_modify_cnt = 0;
+    int total_op_cnt = operation_file_.size();
+    for (int i = 0; i < total_op_cnt; ++i) {
+        Operation cur_operation = operation_file_.read(i);
+        if (cur_operation.privilege != 3) {
+            continue;
+        }
+        EmployeeStats& cur_employee_stats = employee_map[cur_operation.userID];
+        total_employee_op_cnt++;
+        cur_employee_stats.total_cnt++;
+        if (cur_operation.success) {
+            total_success_cnt++;
+            cur_employee_stats.success_cnt++;
+            switch (cur_operation.type) {
+                case CommandType::BOOK_BUY:
+                    total_buy_cnt++;
+                    cur_employee_stats.buy_cnt++;
+                    break;
+                case CommandType::BOOK_IMPORT:
+                    total_import_cnt++;
+                    cur_employee_stats.import_cnt++;
+                    break;
+                case CommandType::BOOK_MODIFY:
+                    total_modify_cnt++;
+                    cur_employee_stats.modify_cnt++;
+                    break;
+            }
+        } else {
+            total_failed_cnt++;
+            cur_employee_stats.failed_cnt++;
+        }
+        cur_employee_stats.operation_positions.push_back(i);
+    }
+
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+    std::cout << std::string((TABLE_WIDTH - 21) / 2, ' ')
+              << "EMPLOYEE WORK REPORT" << '\n';
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << "Employee Summary" << '\n';
+    std::cout << std::string(TABLE_WIDTH, '-') << '\n';
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(EMPLOYEE_WIDTH) << "Employee";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(TOTAL_WIDTH) << "Total";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(SUCCESS_WIDTH) << "Success";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(FAILED_WIDTH) << "Failed";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(BUY_WIDTH) << "Buy";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(IMPORT_WIDTH) << "Import";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(MODIFY_WIDTH) << "Modify" << '\n';
+    std::cout << std::string(TABLE_WIDTH, '-') << '\n';
+
+    for (const auto& cur_employee : employee_map) {
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(EMPLOYEE_WIDTH) << cur_employee.first;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(TOTAL_WIDTH) << cur_employee.second.total_cnt;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(SUCCESS_WIDTH)
+                  << cur_employee.second.success_cnt;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(FAILED_WIDTH) << cur_employee.second.failed_cnt;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(BUY_WIDTH) << cur_employee.second.buy_cnt;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(IMPORT_WIDTH) << cur_employee.second.import_cnt;
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(MODIFY_WIDTH) << cur_employee.second.modify_cnt
+                  << '\n';
+    }
+    std::cout << std::string(TABLE_WIDTH, '-') << '\n';
+
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+              << std::setw(EMPLOYEE_WIDTH) << "TOTAL";
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(TOTAL_WIDTH) << total_employee_op_cnt;
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(SUCCESS_WIDTH) << total_success_cnt;
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(FAILED_WIDTH) << total_failed_cnt;
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(BUY_WIDTH) << total_buy_cnt;
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(IMPORT_WIDTH) << total_import_cnt;
+    std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+              << std::setw(MODIFY_WIDTH) << total_modify_cnt << '\n';
+
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+    std::cout << std::string((TABLE_WIDTH - 17) / 2, ' ') << "OPERATION DETAILS"
+              << '\n';
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+
+    for (const auto& cur_employee : employee_map) {
+        std::cout << "\n"
+                  << std::string(DIVIDE_WIDTH, ' ')
+                  << "Employee: " << cur_employee.first << '\n';
+        std::cout << std::string(TABLE_WIDTH, '-') << '\n';
+
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                  << std::setw(OP_NO_WIDTH) << "OP No.";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(COMMAND_WIDTH) << "Command";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(TARGET_WIDTH) << "Target";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(STATUS_WIDTH) << "Status";
+        std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                  << std::setw(DETAILS_WIDTH) << "Details" << '\n';
+
+        int cur_employee_op_cnt =
+            cur_employee.second.operation_positions.size();
+        for (int i = 0; i < cur_employee_op_cnt; ++i) {
+            Operation cur_operation = operation_file_.read(
+                cur_employee.second.operation_positions[i]);
+            std::cout << std::string(DIVIDE_WIDTH, ' ') << std::right
+                      << std::setw(OP_NO_WIDTH) << cur_operation.opNo;
+            std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                      << std::setw(COMMAND_WIDTH)
+                      << commandTypeToString(cur_operation.type);
+            std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                      << std::setw(TARGET_WIDTH) << cur_operation.target;
+            std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                      << std::setw(STATUS_WIDTH)
+                      << (cur_operation.success ? "SUCCESS" : "FAILED");
+            std::cout << std::string(DIVIDE_WIDTH, ' ') << std::left
+                      << std::setw(DETAILS_WIDTH) << cur_operation.args << '\n';
+        }
+    }
+    std::cout << std::string(TABLE_WIDTH, '=') << '\n';
+}
+
+void LogManager::showLog() {
+    // TODO：
 }

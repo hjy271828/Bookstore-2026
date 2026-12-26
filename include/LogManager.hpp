@@ -7,6 +7,15 @@ class LogManager {
    private:
     FileManager<Transaction> finance_file_;
     FileManager<Operation> operation_file_;
+    struct EmployeeStats {
+        int total_cnt = 0;
+        int success_cnt = 0;
+        int failed_cnt = 0;
+        int buy_cnt = 0;
+        int import_cnt = 0;
+        int modify_cnt = 0;
+        std::vector<int> operation_positions;
+    };
 
    public:
     LogManager()
@@ -17,4 +26,6 @@ class LogManager {
     int nextOperationNo();
     void showFinance(std::optional<size_t> count);
     void reportFinance();
+    void reportEmployee();
+    void showLog();
 };
