@@ -437,6 +437,12 @@ void LogManager::showLog() {
         } else {
             cur_operation_pos++;
         }
+
+        if (cur_operation.success) {
+            success_cnt++;
+        } else {
+            failed_cnt++;
+        }
     }
 
     while (cur_operation_pos < total_operation_cnt) {
@@ -462,6 +468,12 @@ void LogManager::showLog() {
                   << std::setw(DETAILS_WIDTH) << cur_operation.args << '\n';
 
         cur_operation_pos++;
+
+        if (cur_operation.success) {
+            success_cnt++;
+        } else {
+            failed_cnt++;
+        }
     }
 
     std::cout << std::string(TABLE_WIDTH, '-') << '\n';
