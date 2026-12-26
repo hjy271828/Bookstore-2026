@@ -34,9 +34,7 @@ void ReportEmployeeCommand::fillOperation(Operation& op, Server& server) const {
 }
 
 int LogCommand::requiredPrivilege() const { return 7; }
-void LogCommand::execute(Server& server) {
-    // TODD
-}
+void LogCommand::execute(Server& server) { server.log().showLog(); }
 LogCommand::~LogCommand() {}
 void LogCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::LOG_SHOW;
