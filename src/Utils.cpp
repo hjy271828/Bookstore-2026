@@ -276,6 +276,8 @@ std::string commandTypeToString(CommandType type) {
             return "exit";
         case CommandType::QUIT:
             return "QUIT";
+        default:
+            throw Error("Invalid");
     }
 }
 
