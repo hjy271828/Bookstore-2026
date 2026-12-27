@@ -19,7 +19,7 @@ class LogManager {
 
    public:
     LogManager()
-        : finance_file_("data/transations.dat"),
+        : finance_file_("data/transactions.dat"),
           operation_file_("data/operations.dat") {}
     void addTransaction(Transaction& transaction);
     void addOperation(Operation& operation);
