@@ -74,11 +74,6 @@ FixedString<240> parseKeyword(const std::string& source) {
     if (source[0] == '|' || source[length - 1] == '|') {
         throw Error("Invalid");
     }
-    for (int i = 0; i < length; ++i) {
-        if ((!isVisibleChar(source[i])) || source[i] == '"') {
-            throw Error("Invalid");
-        }
-    }
     for (int i = 0; i < length - 1; ++i) {
         if (source[i] == '|' && source[i + 1] == '|') {
             throw Error("Invalid");
