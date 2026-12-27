@@ -450,6 +450,6 @@ template class BlockList<int, FixedString<20>>;
 template class NodeHead<int, FixedString<20>>;
 template class NodeBody<int, FixedString<20>>;
 
-template class BlockList<int, FixedString<60>>;
-template class NodeHead<int, FixedString<60>>;
-template class NodeBody<int, FixedString<60>>;
+template class BlockList<int, FixedString<240>>;
+template class NodeHead<int, FixedString<240>>;
+template class NodeBody<int, FixedString<240>>;

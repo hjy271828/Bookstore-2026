@@ -44,25 +44,25 @@ struct User {
 
 struct Book {
     FixedString<20> isbn{};
-    FixedString<60> bookName{};
-    FixedString<60> author{};
-    FixedString<60> keyword{};
+    FixedString<240> bookName{};
+    FixedString<240> author{};
+    FixedString<240> keyword{};
     size_t price = 0;  // 原始价格乘100
     size_t inventory = 0;
 };
 
 struct BookChanges {
     std::optional<FixedString<20>> isbn;
-    std::optional<FixedString<60>> bookName;
-    std::optional<FixedString<60>> author;
-    std::optional<FixedString<60>> keyword;
+    std::optional<FixedString<240>> bookName;
+    std::optional<FixedString<240>> author;
+    std::optional<FixedString<240>> keyword;
     std::optional<size_t> price;
 };
 
 enum class BookFilterType { ALL, ISBN, BOOKNAME, AUTHOR, KEYWORD, PRICE };
 struct BookFilter {
     BookFilterType filterType;
-    std::variant<FixedString<20>, FixedString<60>> value;
+    std::variant<FixedString<20>, FixedString<240>> value;
 };
 
 enum CommandType {
@@ -107,7 +107,7 @@ struct Operation {
     FixedString<30> userID;
     int privilege;
     CommandType type;
-    FixedString<60> target;
+    FixedString<240> target;
     FixedString<256> args;
     bool success = false;
     size_t timestamp;

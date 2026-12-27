@@ -60,35 +60,17 @@ FixedString<20> parseISBN(const std::string& source) {
     }
     return FixedString<20>(source);
 }
-FixedString<60> parseBookName(const std::string& source) {
-    int length = source.length();
-    if (length > 60 || length == 0) {
-        throw Error("Invalid");
-    }
-    for (int i = 0; i < length; ++i) {
-        if ((!isVisibleChar(source[i])) || source[i] == '"') {
-            throw Error("Invalid");
-        }
-    }
-    return FixedString<60>(source);
+FixedString<240> parseBookName(const std::string& source) {
+    validateBookText(source);
+    return FixedString<240>(source);
 }
-FixedString<60> parseAuthor(const std::string& source) {
-    int length = source.length();
-    if (length > 60 || length == 0) {
-        throw Error("Invalid");
-    }
-    for (int i = 0; i < length; ++i) {
-        if ((!isVisibleChar(source[i])) || source[i] == '"') {
-            throw Error("Invalid");
-        }
-    }
-    return FixedString<60>(source);
+FixedString<240> parseAuthor(const std::string& source) {
+    validateBookText(source);
+    return FixedString<240>(source);
 }
-FixedString<60> parseKeyword(const std::string& source) {
+FixedString<240> parseKeyword(const std::string& source) {
+    validateBookText(source);
     int length = source.length();
-    if (length > 60 || length == 0) {
-        throw Error("Invalid");
-    }
     if (source[0] == '|' || source[length - 1] == '|') {
         throw Error("Invalid");
     }
@@ -102,8 +84,8 @@ FixedString<60> parseKeyword(const std::string& source) {
             throw Error("Invalid");
         }
     }
-    std::vector<FixedString<60>> splited_keywords = splitKeywords(source);
-    std::set<FixedString<60>> splited_keywords_set;
+    std::vector<FixedString<240>> splited_keywords = splitKeywords(source);
+    std::set<FixedString<240>> splited_keywords_set;
     int splited_cnt = splited_keywords.size();
     for (int i = 0; i < splited_cnt; ++i) {
         splited_keywords_set.insert(splited_keywords[i]);
@@ -111,7 +93,7 @@ FixedString<60> parseKeyword(const std::string& source) {
     if (splited_keywords_set.size() < splited_keywords.size()) {
         throw Error("Invalid");
     }
-    return FixedString<60>(source);
+    return FixedString<240>(source);
 }
 size_t parseQuantity(const std::string& source) {
     int length = source.length();
@@ -208,8 +190,8 @@ int parsePrivilege(const std::string& source) {
     }
 }
 
-std::vector<FixedString<60>> splitKeywords(const FixedString<60>& keywords) {
-    std::vector<FixedString<60>> splited;
+std::vector<FixedString<240>> splitKeywords(const FixedString<240>& keywords) {
+    std::vector<FixedString<240>> splited;
     int length = keywords.size();
     int cursor = 0;
     while (cursor < length) {

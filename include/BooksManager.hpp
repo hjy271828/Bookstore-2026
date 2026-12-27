@@ -7,9 +7,9 @@ class BooksManager {
    private:
     FileManager<Book> book_file_;
     BlockList<int, FixedString<20>> isbn_index_;
-    BlockList<int, FixedString<60>> bookname_index_;
-    BlockList<int, FixedString<60>> author_index_;
-    BlockList<int, FixedString<60>> keyword_index_;
+    BlockList<int, FixedString<240>> bookname_index_;
+    BlockList<int, FixedString<240>> author_index_;
+    BlockList<int, FixedString<240>> keyword_index_;
 
     int findBookNo(const FixedString<20>& isbn);
 

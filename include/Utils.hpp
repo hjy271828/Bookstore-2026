@@ -11,15 +11,15 @@ FixedString<30> parseUserID(const std::string& source);
 FixedString<30> parsePassword(const std::string& source);
 FixedString<30> parseUsername(const std::string& source);
 FixedString<20> parseISBN(const std::string& source);
-FixedString<60> parseBookName(const std::string& source);
-FixedString<60> parseAuthor(const std::string& source);
-FixedString<60> parseKeyword(const std::string& source);
+FixedString<240> parseBookName(const std::string& source);
+FixedString<240> parseAuthor(const std::string& source);
+FixedString<240> parseKeyword(const std::string& source);
 size_t parseQuantity(const std::string& source);
 size_t parseCount(const std::string& source);
 size_t parseMoney(const std::string& source);
 int parsePrivilege(const std::string& source);
 
-std::vector<FixedString<60>> splitKeywords(const FixedString<60>& keywords);
+std::vector<FixedString<240>> splitKeywords(const FixedString<240>& keywords);
 
 std::string formatMoney(size_t money);
 

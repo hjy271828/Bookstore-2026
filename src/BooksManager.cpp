@@ -55,9 +55,9 @@ void BooksManager::modify(int bookNo, const BookChanges& changes) {
     if (changes.keyword.has_value()) {
         new_book.keyword = changes.keyword.value();
         if (new_book.keyword != old_book.keyword) {
-            std::vector<FixedString<60>> old_keywords =
+            std::vector<FixedString<240>> old_keywords =
                 splitKeywords(old_book.keyword);
-            std::vector<FixedString<60>> new_keywords =
+            std::vector<FixedString<240>> new_keywords =
                 splitKeywords(new_book.keyword);
             int old_keywords_cnt = old_keywords.size();
             int new_keywords_cnt = new_keywords.size();
@@ -78,7 +78,7 @@ void BooksManager::modify(int bookNo, const BookChanges& changes) {
 std::vector<Book> BooksManager::show(const BookFilter& filter) {
     std::vector<Book> found_books;
     std::vector<int> found_bookNo;
-    std::vector<FixedString<60>> splited_keywords;
+    std::vector<FixedString<240>> splited_keywords;
     switch (filter.filterType) {
         case BookFilterType::ISBN:
             found_bookNo =
@@ -86,15 +86,15 @@ std::vector<Book> BooksManager::show(const BookFilter& filter) {
             break;
         case BookFilterType::AUTHOR:
             found_bookNo = author_index_.findIndex(
-                std::get<FixedString<60>>(filter.value));
+                std::get<FixedString<240>>(filter.value));
             break;
         case BookFilterType::BOOKNAME:
             found_bookNo = bookname_index_.findIndex(
-                std::get<FixedString<60>>(filter.value));
+                std::get<FixedString<240>>(filter.value));
             break;
         case BookFilterType::KEYWORD:
             splited_keywords =
-                splitKeywords(std::get<FixedString<60>>(filter.value));
+                splitKeywords(std::get<FixedString<240>>(filter.value));
             if (splited_keywords.size() == 0 || splited_keywords.size() > 1) {
                 throw Error("Invalid");
             }

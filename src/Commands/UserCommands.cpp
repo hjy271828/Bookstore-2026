@@ -9,7 +9,7 @@ void LoginCommand::execute(Server& server) {
 LoginCommand::~LoginCommand() {}
 void LoginCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::USER_SU;
-    op.target = FixedString<60>(userID.toString());
+    op.target = FixedString<240>(userID.toString());
 }
 
 int LogoutCommand::requiredPrivilege() const { return 1; }
@@ -26,7 +26,7 @@ void RegisterCommand::execute(Server& server) {
 RegisterCommand::~RegisterCommand() {}
 void RegisterCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::USER_REGISTER;
-    op.target = FixedString<60>(userID.toString());
+    op.target = FixedString<240>(userID.toString());
     op.args = FixedString<256>("username=" + username.toString());
 }
 
@@ -40,7 +40,7 @@ void UserAddCommand::execute(Server& server) {
 UserAddCommand::~UserAddCommand() {}
 void UserAddCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::USER_USERADD;
-    op.target = FixedString<60>(userID.toString());
+    op.target = FixedString<240>(userID.toString());
     op.args = FixedString<256>("username=" + username.toString() +
                                " privilege=" + std::to_string(privilege));
 }
@@ -50,7 +50,7 @@ void DeleteCommand::execute(Server& server) { server.user().remove(userID); }
 DeleteCommand::~DeleteCommand() {}
 void DeleteCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::USER_DELETE;
-    op.target = FixedString<60>(userID.toString());
+    op.target = FixedString<240>(userID.toString());
 }
 
 int PasswdCommand::requiredPrivilege() const { return 1; }
@@ -60,5 +60,5 @@ void PasswdCommand::execute(Server& server) {
 PasswdCommand::~PasswdCommand() {}
 void PasswdCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::USER_PASSWD;
-    op.target = FixedString<60>(userID.toString());
+    op.target = FixedString<240>(userID.toString());
 }

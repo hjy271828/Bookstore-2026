@@ -13,7 +13,7 @@ void SelectCommand::execute(Server& server) {
 SelectCommand::~SelectCommand() {}
 void SelectCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::BOOK_SELECT;
-    op.target = FixedString<60>(isbn.toString());
+    op.target = FixedString<240>(isbn.toString());
 }
 
 int ModifyCommand::requiredPrivilege() const { return 3; }
@@ -31,7 +31,7 @@ void ModifyCommand::fillOperation(Operation& op, Server& server) const {
     if (bookNo == -1) {
         throw Error("Invalid");
     }
-    op.target = FixedString<60>(server.book().getISBN(bookNo).toString());
+    op.target = FixedString<240>(server.book().getISBN(bookNo).toString());
     std::string args_str = "";
     if (changes.isbn.has_value()) {
         args_str += "ISBN=";
@@ -84,20 +84,20 @@ void ShowCommand::fillOperation(Operation& op, Server& server) const {
     switch (filter.filterType) {
         case BookFilterType::ISBN:
             op.args = FixedString<256>("filter=ISBN");
-            op.target = FixedString<60>(
+            op.target = FixedString<240>(
                 std::get<FixedString<20>>(filter.value).toString());
             return;
         case BookFilterType::BOOKNAME:
             op.args = FixedString<256>("filter=name");
-            op.target = std::get<FixedString<60>>(filter.value);
+            op.target = std::get<FixedString<240>>(filter.value);
             return;
         case BookFilterType::AUTHOR:
             op.args = FixedString<256>("filter=author");
-            op.target = std::get<FixedString<60>>(filter.value);
+            op.target = std::get<FixedString<240>>(filter.value);
             return;
         case BookFilterType::KEYWORD:
             op.args = FixedString<256>("filter=keyword");
-            op.target = std::get<FixedString<60>>(filter.value);
+            op.target = std::get<FixedString<240>>(filter.value);
             return;
         case BookFilterType::ALL:
             op.args = FixedString<256>("filter=all");
@@ -122,7 +122,7 @@ void BuyCommand::execute(Server& server) {
 BuyCommand::~BuyCommand() {}
 void BuyCommand::fillOperation(Operation& op, Server& server) const {
     op.type = CommandType::BOOK_BUY;
-    op.target = FixedString<60>(isbn.toString());
+    op.target = FixedString<240>(isbn.toString());
     op.args = FixedString<256>("quantity=" + std::to_string(quantity));
 }
 
@@ -147,7 +147,7 @@ void ImportCommand::fillOperation(Operation& op, Server& server) const {
     if (bookNo == -1) {
         throw Error("Invalid");
     }
-    op.target = FixedString<60>(server.book().getISBN(bookNo).toString());
+    op.target = FixedString<240>(server.book().getISBN(bookNo).toString());
     op.args = FixedString<256>("quantity=" + std::to_string(quantity) +
                                " cost=" + formatMoney(cost));
 }

@@ -134,5 +134,5 @@ std::string FixedString<capacity>::toString() const {
 
 template class FixedString<20>;
 template class FixedString<30>;
-template class FixedString<60>;
+template class FixedString<240>;
 template class FixedString<256>;
