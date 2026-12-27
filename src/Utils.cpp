@@ -289,3 +289,74 @@ std::string addZeroToNumber(size_t number, int length) {
     result = std::string(length - result.length(), '0') + result;
     return result;
 }
+
+uint32_t decodeUTF8(const std::string& source, size_t& cursor) {
+    if (cursor >= source.size()) {
+        throw Error("Invalid");
+    }
+    unsigned char first_byte = source[cursor];
+    int byte_count = 0;
+    uint32_t codepoint = 0;
+    if (first_byte >= 0x00 && first_byte <= 0x7F) {  // 0xxxxxxx 7位
+        byte_count = 1;
+        codepoint = first_byte & (0b01111111);
+    } else if (first_byte >= 0xC2 &&
+               first_byte <= 0xDF) {  // 110xxxxx 10xxxxxx 11位
+        byte_count = 2;
+        codepoint = first_byte & (0b00011111);
+    } else if (first_byte >= 0xE0 &&
+               first_byte <= 0xEF) {  // 1110xxxx 10xxxxxx 10xxxxxx 16位
+        byte_count = 3;
+        codepoint = first_byte & (0b00001111);
+    } else if (first_byte >= 0xF0 &&
+               first_byte <=
+                   0xF4) {  // 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx 21位
+        byte_count = 4;
+        codepoint = first_byte & (0b00000111);
+    } else {
+        throw Error("Invalid");
+    }
+    if (source.size() - cursor < byte_count) {
+        throw Error("Invalid");
+    }
+    for (size_t i = 1; i <= byte_count - 1; ++i) {
+        unsigned char cur_byte = source[cursor + i];
+        if (cur_byte >= 0x80 && cur_byte <= 0xBF) {
+            codepoint = (codepoint << 6) + (cur_byte & (0b00111111));
+        } else {
+            throw Error("Invalid");
+        }
+    }
+    switch (byte_count) {
+        case 1:
+            if (!(codepoint >= 0x0000 && codepoint <= 0x007F)) {
+                throw Error("Invalid");
+            }
+            break;
+        case 2:
+            if (!(codepoint >= 0x0080 && codepoint <= 0x07FF)) {
+                throw Error("Invalid");
+            }
+            break;
+        case 3:
+            if (!(codepoint >= 0x0800 && codepoint <= 0xFFFF)) {
+                throw Error("Invalid");
+            }
+            break;
+        case 4:
+            if (!(codepoint >= 0x10000 && codepoint <= 0x10FFFF)) {
+                throw Error("Invalid");
+            }
+            break;
+        default:
+            throw Error("Invalid");
+    }
+    if (codepoint >= 0xD800 && codepoint <= 0xDFFF) {  // UTF-16
+        throw Error("Invalid");
+    }
+    if (codepoint > 0x10FFFF) {
+        throw Error("Invalid");
+    }
+    cursor += byte_count;
+    return codepoint;
+}

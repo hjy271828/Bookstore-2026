@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include "Type.hpp"
 
 bool isDigit(char c);
@@ -25,3 +26,5 @@ std::string formatMoney(size_t money);
 std::string commandTypeToString(CommandType type);
 
 std::string addZeroToNumber(size_t number, int length);
+
+uint32_t decodeUTF8(const std::string& source, size_t& cursor);
