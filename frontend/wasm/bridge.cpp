@@ -1,5 +1,4 @@
 #include "Server.hpp"
-#include <emscripten/emscripten.h>
 #include <sstream>
 #include <string_view>
 
@@ -7,7 +6,7 @@ static_assert(sizeof(size_t) == 8, "Bookstore requires 64-bit amounts");
 
 // UsersManager keeps the login stack across requests. Scope Server to one
 // command so its fstreams close before the caller synchronizes IndexedDB.
-extern "C" EMSCRIPTEN_KEEPALIVE const char* bookstore_command(const char* line) {
+extern "C" const char* bookstore_command(const char* line) {
     static std::string reply;
     Server server;
     std::istringstream request(line);

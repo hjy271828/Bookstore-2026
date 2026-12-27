@@ -14,6 +14,7 @@ target_link_options(bookstore_wasm PRIVATE
     -sALLOW_MEMORY_GROWTH=1
     -sSTACK_SIZE=1048576
     -sDYNAMIC_EXECUTION=0
+    -sEXPORTED_FUNCTIONS=_bookstore_command
     -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,cwrap
     -lidbfs.js
 )
