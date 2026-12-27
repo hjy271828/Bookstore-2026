@@ -4,7 +4,9 @@ project(Bookstore)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")
+if(NOT EMSCRIPTEN)
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")
+endif()
 
 include_directories(include)
 
@@ -34,3 +36,7 @@ target_link_libraries(code PRIVATE bookstore_core)
 
 add_executable(bookstore_web EXCLUDE_FROM_ALL frontend/bridge.cpp)
 target_link_libraries(bookstore_web PRIVATE bookstore_core)
+
+if(EMSCRIPTEN)
+    add_subdirectory(frontend/wasm)
+endif()

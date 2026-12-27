@@ -88,6 +88,8 @@ select { font-size: 14px; padding-right: 8px }
 .sample div { margin-bottom: 13px; font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center }
 .sample div::before, .sample div::after { content: ""; height: 1px; background: var(--line); flex: 1 }
 .sample button { font-size: 13px; min-height: 35px; padding: 0 11px; color: #5e635d; margin: 3px }
+.demo-note { text-align: center; margin-top: 16px }
+.demo-note .link { font-size: 13px; margin-top: 6px }
 
 /* Navigation */
 .wrap { width: min(90%, 1280px); margin: auto }

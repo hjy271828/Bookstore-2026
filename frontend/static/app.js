@@ -1,5 +1,6 @@
 import { icon, cover, escapeHTML as esc } from './art.js';
 import { renderReport } from './reports.js';
+import { browserDemo, request } from './transport.js';
 
 const $ = selector => document.querySelector(selector);
 const app = $('#app');
@@ -10,16 +11,7 @@ let state, version, demo, page, busy = false;
 let books = [], layout = 'grid', filters, pageNo, toastTimer;
 
 async function api(action, fields = {}) {
-  let data;
-  try {
-    const response = await fetch('/api', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action, fields, version })
-    });
-    data = await response.json();
-  } catch {
-    throw new Error('连接已中断，请检查本地服务并刷新页面核对操作结果。');
-  }
+  const data = await request(action, fields, version);
   if (data.error) throw new Error(data.error);
   ({ state, version, demo } = data);
   return data.result;
@@ -105,6 +97,8 @@ function auth(register = false, user = '') {
         <button class="primary wide">${register ? '注册账号' : '登录书店'}${icon('arrow')}</button>
         ${demo && !register ? `<div class="sample"><div>演示账号 · 点击填入</div>
           ${['root','staff','reader'].map((id,i) => button('sample', ['店主','员工','顾客'][i] + ' · ' + id, '', 'outline', id)).join('')}</div>` : ''}
+        ${browserDemo ? `<div class="demo-note hint">数据仅保存在当前浏览器，请勿使用真实密码。
+          ${register ? '' : button('reset-demo', '重置演示数据', '', 'link')}</div>` : ''}
       </form>
     </section></main>`;
   $('.auth').onsubmit = e => {
@@ -435,6 +429,14 @@ async function act(btn) {
     $('#f-user').value = value;
     $('#f-password').value = value === 'root' ? 'sjtu' : 'demo';
     return;
+  }
+  if (browserDemo && act === 'reset-demo') {
+    return modal('重置演示数据', '<p>将清除本浏览器在此网站创建的账号、图书和交易记录，恢复初始示例。此操作无法撤销。</p>',
+      '确认重置', async () => {
+        await api('reset-demo');
+        done('已恢复初始演示数据');
+        auth();
+      }, true);
   }
   if (page === 'auth' && act !== 'quit') return auth(act === 'register');
   if (act === 'nav') return navigate(value);
