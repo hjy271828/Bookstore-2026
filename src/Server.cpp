@@ -8,13 +8,14 @@ UsersManager& Server::user() { return users_manager_; }
 BooksManager& Server::book() { return books_manager_; }
 LogManager& Server::log() { return logs_manager_; }
 
-void Server::run() {
+void Server::run(std::istream& input) {
     std::string line;
-    while (std::getline(std::cin, line)) {
+    while (std::getline(input, line)) {
         if (line.empty()) {
             continue;
         }
-        Operation new_operation;
+        Operation new_operation{};
+        new_operation.type = CommandType::UNKNOWN;
         new_operation.opNo = logs_manager_.nextOperationNo();
         if (users_manager_.isGuest()) {
             new_operation.userID = FixedString<30>("Guest");

@@ -13,7 +13,6 @@ set(SOURCES
     src/Exception.cpp
     src/FileManager.cpp
     src/Lexer.cpp
-    src/main.cpp
     src/Server.cpp
     src/Token.cpp
     src/Type.cpp
@@ -29,4 +28,9 @@ set(SOURCES
     src/Parser/LogParser.cpp
 )
 
-add_executable(code ${SOURCES})
+add_library(bookstore_core STATIC ${SOURCES})
+add_executable(code src/main.cpp)
+target_link_libraries(code PRIVATE bookstore_core)
+
+add_executable(bookstore_web EXCLUDE_FROM_ALL frontend/bridge.cpp)
+target_link_libraries(bookstore_web PRIVATE bookstore_core)

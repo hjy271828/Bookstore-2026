@@ -18,5 +18,5 @@ class Server {
     UsersManager& user();
     BooksManager& book();
     LogManager& log();
-    void run();
+    void run(std::istream& input = std::cin);
 };
